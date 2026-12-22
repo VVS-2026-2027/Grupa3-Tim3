@@ -309,10 +309,10 @@ namespace Cvjecara_Latica.Controllers
         [HttpGet]
         public IActionResult SearchResults(string query, List<string> flowerTypes, List<string> colors, string category, string price)
         {
-            return SearchResults1(query, flowerTypes, colors, category, price);
+            return SearchResults2(query, flowerTypes, colors, category, price);
         }
 
-        private IActionResult SearchResults1(string query, List<string> flowerTypes, List<string> colors, string category, string price)
+        private IActionResult SearchResults2(string query, List<string> flowerTypes, List<string> colors, string category, string price)
         {
             var products = _context.Products.AsNoTracking();
 
@@ -342,17 +342,19 @@ namespace Cvjecara_Latica.Controllers
 
             if (!string.IsNullOrWhiteSpace(price))
             {
-                if (price.Contains("-"))
+                var priceText = price.AsSpan();
+                var separator = priceText.IndexOf('-');
+                if (separator >= 0)
                 {
-                    var range = price.Split('-');
-                    if (range.Length == 2 &&
-                        int.TryParse(range[0].Trim(), out int min) &&
-                        int.TryParse(range[1].Replace("USD", "").Trim(), out int max))
+                    var upperBound = priceText[(separator + 1)..];
+                    if (upperBound.IndexOf('-') < 0 &&
+                        int.TryParse(priceText[..separator].Trim(), out int min) &&
+                        TryParseSearchPrice(upperBound, out int max))
                     {
                         products = products.Where(p => p.Price >= min && p.Price <= max);
                     }
                 }
-                else if (int.TryParse(price.Replace("USD", "").Trim(), out int exact))
+                else if (TryParseSearchPrice(priceText, out int exact))
                 {
                     products = products.Where(p => p.Price == exact);
                 }
@@ -389,6 +391,24 @@ namespace Cvjecara_Latica.Controllers
 
             return View(results);
         }
+
+        private static bool TryParseSearchPrice(ReadOnlySpan<char> price, out int value)
+        {
+            const string currency = "USD";
+            var trimmed = price.Trim();
+            var currencyIndex = trimmed.IndexOf(currency, StringComparison.Ordinal);
+            if (currencyIndex < 0)
+            {
+                return int.TryParse(trimmed, out value);
+            }
+            if (currencyIndex == trimmed.Length - currency.Length)
+            {
+                return int.TryParse(trimmed[..currencyIndex].Trim(), out value);
+            }
+
+            return int.TryParse(price.ToString().Replace(currency, "").Trim(), out value);
+        }
+
         public IActionResult BestSellers()
         {
             var bestSellers = _context.Products.Where(p => p.IsBestSeller).ToList();
