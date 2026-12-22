@@ -4,7 +4,9 @@ using Cvjecara_Latica.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata;
 using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 namespace Cvjecara_Latica.Controllers
 {
@@ -305,16 +307,20 @@ namespace Cvjecara_Latica.Controllers
             // Ovdje kasnije dodaj pretragu iz baze, sada šaljemo samo View
             return View("FilteredResults");
         }
+        private static readonly ConditionalWeakTable<IModel, Func<ApplicationDbContext, IEnumerable<Product>>>
+            UnfilteredSearchQueries = new();
+
         [HttpGet]
         [HttpGet]
         public IActionResult SearchResults(string query, List<string> flowerTypes, List<string> colors, string category, string price)
         {
-            return SearchResults2(query, flowerTypes, colors, category, price);
+            return SearchResults3(query, flowerTypes, colors, category, price);
         }
 
-        private IActionResult SearchResults2(string query, List<string> flowerTypes, List<string> colors, string category, string price)
+        private IActionResult SearchResults3(string query, List<string> flowerTypes, List<string> colors, string category, string price)
         {
-            var products = _context.Products.AsNoTracking();
+            var unfilteredProducts = _context.Products.AsNoTracking();
+            var products = unfilteredProducts;
 
             if (!string.IsNullOrWhiteSpace(query))
             {
@@ -366,7 +372,10 @@ namespace Cvjecara_Latica.Controllers
             ViewBag.Category = category;
             ViewBag.Price = price;
 
-            var results = products.ToList();
+            var results = ReferenceEquals(products, unfilteredProducts)
+                ? UnfilteredSearchQueries.GetValue(_context.Model, static _ =>
+                    EF.CompileQuery((ApplicationDbContext context) => context.Products.AsNoTracking()))(_context).ToList()
+                : products.ToList();
             double minimum = double.PositiveInfinity;
             double maximum = double.NegativeInfinity;
             double total = 0;
