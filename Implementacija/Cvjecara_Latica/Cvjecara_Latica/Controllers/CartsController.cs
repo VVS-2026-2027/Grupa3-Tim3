@@ -242,7 +242,25 @@ namespace Cvjecara_Latica.Controllers
                 .Where(c => c.PersonID == userId)
                 .ToList();
 
-            double total = cartItems.Sum(item => item.Product.Price * (item.ProductQuantity ?? 1));
+            
+            double total = 0;
+            int ukupnoKomada = 0;
+            foreach (var item in cartItems)
+            {
+                if (item.Product == null)
+                    continue;                       
+
+                int kolicina = item.ProductQuantity ?? 1;
+                if (kolicina <= 0)
+                    continue;                       
+
+                total += item.Product.Price * kolicina;
+                ukupnoKomada += kolicina;
+            }
+
+            if (ukupnoKomada >= 10)
+                total *= 0.95;                     
+
             double originalTotal = total;
 
             // Validacija datuma isporuke
