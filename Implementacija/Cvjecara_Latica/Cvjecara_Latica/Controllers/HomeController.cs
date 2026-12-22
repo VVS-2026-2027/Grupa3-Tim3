@@ -320,11 +320,11 @@ namespace Cvjecara_Latica.Controllers
         private IActionResult SearchResults3(string query, List<string> flowerTypes, List<string> colors, string category, string price)
         {
             var unfilteredProducts = _context.Products.AsNoTracking();
-            var products = unfilteredProducts;
+            var filteredProducts = unfilteredProducts;
 
             if (!string.IsNullOrWhiteSpace(query))
             {
-                products = products.Where(p =>
+                filteredProducts = filteredProducts.Where(p =>
                     p.Name.Contains(query) ||
                     p.Description.Contains(query) ||
                     p.FlowerType.Contains(query) ||
@@ -333,38 +333,20 @@ namespace Cvjecara_Latica.Controllers
 
             if (flowerTypes != null && flowerTypes.Any())
             {
-                products = products.Where(p => flowerTypes.Contains(p.FlowerType.ToLower()));
+                filteredProducts = filteredProducts.Where(p => flowerTypes.Contains(p.FlowerType.ToLower()));
             }
 
             if (colors != null && colors.Any())
             {
-                products = products.Where(p => colors.Contains(p.Color.ToLower()));
+                filteredProducts = filteredProducts.Where(p => colors.Contains(p.Color.ToLower()));
             }
 
             if (!string.IsNullOrWhiteSpace(category))
             {
-                products = products.Where(p => p.Category.ToLower() == category.ToLower());
+                filteredProducts = filteredProducts.Where(p => p.Category.ToLower() == category.ToLower());
             }
 
-            if (!string.IsNullOrWhiteSpace(price))
-            {
-                var priceText = price.AsSpan();
-                var separator = priceText.IndexOf('-');
-                if (separator >= 0)
-                {
-                    var upperBound = priceText[(separator + 1)..];
-                    if (upperBound.IndexOf('-') < 0 &&
-                        int.TryParse(priceText[..separator].Trim(), out int min) &&
-                        TryParseSearchPrice(upperBound, out int max))
-                    {
-                        products = products.Where(p => p.Price >= min && p.Price <= max);
-                    }
-                }
-                else if (TryParseSearchPrice(priceText, out int exact))
-                {
-                    products = products.Where(p => p.Price == exact);
-                }
-            }
+            filteredProducts = ApplyPriceFilter(filteredProducts, price);
 
             ViewBag.Query = query;
             ViewBag.FlowerTypes = flowerTypes;
@@ -372,10 +354,48 @@ namespace Cvjecara_Latica.Controllers
             ViewBag.Category = category;
             ViewBag.Price = price;
 
-            var results = ReferenceEquals(products, unfilteredProducts)
+            var results = ReferenceEquals(filteredProducts, unfilteredProducts)
                 ? UnfilteredSearchQueries.GetValue(_context.Model, static _ =>
                     EF.CompileQuery((ApplicationDbContext context) => context.Products.AsNoTracking()))(_context).ToList()
-                : products.ToList();
+                : filteredProducts.ToList();
+            ViewData["PriceStatistics"] = CalculateSearchPriceStatistics(results);
+            return View(results);
+        }
+
+        private static IQueryable<Product> ApplyPriceFilter(IQueryable<Product> products, string price)
+        {
+            if (string.IsNullOrWhiteSpace(price))
+            {
+                return products;
+            }
+
+            var priceText = price.AsSpan();
+            var separator = priceText.IndexOf('-');
+            if (separator < 0)
+            {
+                return TryParseSearchPrice(priceText, out int exact)
+                    ? products.Where(p => p.Price == exact)
+                    : products;
+            }
+
+            var upperBound = priceText[(separator + 1)..];
+            if (upperBound.IndexOf('-') >= 0 ||
+                !int.TryParse(priceText[..separator].Trim(), out int min) ||
+                !TryParseSearchPrice(upperBound, out int max))
+            {
+                return products;
+            }
+
+            return products.Where(p => p.Price >= min && p.Price <= max);
+        }
+
+        private static SearchPriceStatistics? CalculateSearchPriceStatistics(List<Product> results)
+        {
+            if (results.Count == 0)
+            {
+                return null;
+            }
+
             double minimum = double.PositiveInfinity;
             double maximum = double.NegativeInfinity;
             double total = 0;
@@ -394,11 +414,7 @@ namespace Cvjecara_Latica.Controllers
                 total += productPrice;
             }
 
-            ViewData["PriceStatistics"] = results.Count == 0
-                ? null
-                : new SearchPriceStatistics(minimum, maximum, total / results.Count, total);
-
-            return View(results);
+            return new SearchPriceStatistics(minimum, maximum, total / results.Count, total);
         }
 
         private static bool TryParseSearchPrice(ReadOnlySpan<char> price, out int value)
