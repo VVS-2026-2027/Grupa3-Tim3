@@ -358,7 +358,30 @@ namespace Cvjecara_Latica.Controllers
             ViewBag.Category = category;
             ViewBag.Price = price;
 
-            return View(products.ToList());
+            var results = products.ToList();
+            double minimum = double.PositiveInfinity;
+            double maximum = double.NegativeInfinity;
+            double total = 0;
+
+            foreach (var product in results)
+            {
+                var productPrice = product.Price;
+                if (productPrice < minimum)
+                {
+                    minimum = productPrice;
+                }
+                if (productPrice > maximum)
+                {
+                    maximum = productPrice;
+                }
+                total += productPrice;
+            }
+
+            ViewData["PriceStatistics"] = results.Count == 0
+                ? null
+                : new SearchPriceStatistics(minimum, maximum, total / results.Count, total);
+
+            return View(results);
         }
         public IActionResult BestSellers()
         {

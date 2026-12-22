@@ -51,6 +51,23 @@
     </ul>
 }
 
+@if (ViewData["PriceStatistics"] is Cvjecara_Latica.Models.SearchPriceStatistics statistics)
+{
+    <section aria-labelledby="price-summary-heading" style="color: #7a1c1c;">
+        <h3 id="price-summary-heading">Price summary</h3>
+        <dl>
+            <dt>Minimum price</dt>
+            <dd>@statistics.Minimum.ToString("F2") USD</dd>
+            <dt>Maximum price</dt>
+            <dd>@statistics.Maximum.ToString("F2") USD</dd>
+            <dt>Average price</dt>
+            <dd>@statistics.Average.ToString("F2") USD</dd>
+            <dt>Sum of listed prices</dt>
+            <dd>@statistics.Total.ToString("F2") USD</dd>
+        </dl>
+    </section>
+}
+
 @if (Model.Any())
 {
     <div class="product-grid">
