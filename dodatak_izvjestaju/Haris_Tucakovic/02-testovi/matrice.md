@@ -8,7 +8,7 @@
 | Boja, 7 → 8 | P01 `F,– → F`, P05 `T,F → F`, P06 `T,T → T` | P06/P01 za provjeru null, P06/P05 za sadržaj |
 | Raspon, 14 → 15 → 16 | P10 `F,–,– → F`, P11 `T,F,– → F`, P12 `T,T,F → F`, P13 `T,T,T → T` | P13/P10 za broj dijelova, P13/P11 za minimum, P13/P12 za maksimum |
 
-Za tekstualni OR nad fiksnim proizvodom **1** CSV ima primjer samo za naziv, opis i boju. Primjer `QueryFlowerType` koristi proizvod **3** i riječ `Lily`, koju nema u ostala tri polja tog proizvoda. Uz `QueryNoMatch` to daje pojedinačne logičke odluke nad odgovarajućim proizvodom. Na SQL Serveru je predmet provjere rezultat predikata, a C# redoslijed kratkog spoja ostaje dio toka unutar akcije za njene neposredne odluke.
+Za tekstualni OR svaki par posmatra isti proizvod: `QueryName` i `QueryColor` koriste proizvod **1**, `QueryDescription` proizvod **2**, a `QueryFlowerType` proizvod **3**. U svakom je odabran upit koji se podudara samo u odgovarajućem polju tog proizvoda. Drugi član svakog para je `QueryNoMatch`, za koji su sva četiri uslova logički lažna. Na SQL Serveru je predmet provjere rezultat predikata, a C# redoslijed kratkog spoja ostaje dio toka unutar akcije za njene neposredne odluke.
 
 Cjenovni AND: za cijenu 20, `10-20 USD` daje `T,T`, `30-10` daje lažnu donju granicu, a za cijenu 30 i `10-20 USD` gornja je lažna uz istinitu donju. Granice 10 i 20 provjerava `PriceInclusiveRange`.
 

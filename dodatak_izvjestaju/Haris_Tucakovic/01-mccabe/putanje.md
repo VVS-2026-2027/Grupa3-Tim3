@@ -14,7 +14,7 @@
 
 ## Izvodive nezavisne putanje
 
-Svaki red prikazuje konkretan ulaz i redoslijed čvorova. Ostali filteri su `null`. Proizvod pojedinačne cijene 20 ima naziv `Target`, vrstu `Rose`, boju `Red` i kategoriju `Bouquet`. Broj prolaza po svakoj grani formira jedan vektor po putanji. Rang tih 17 vektora je 17, provjeren racionalnom Gaussovom eliminacijom.
+Svaki red prikazuje konkretan ulaz i redoslijed čvorova. Ostali filteri su `null`. Proizvod pojedinačne cijene 20 ima naziv `Target`, vrstu `Rose`, boju `Red` i kategoriju `Bouquet`. Broj prolaza po svakoj grani formira jedan vektor po putanji. Rang tih 17 vektora je 17, provjeren racionalnom Gaussovom eliminacijom. [Skripta za provjeru](provjeri_cfg.py) · [Izlaz](provjera-cfg.log)
 
 | Putanja | Ulaz i cijene rezultata | Čvorovi |
 | --- | --- | --- |

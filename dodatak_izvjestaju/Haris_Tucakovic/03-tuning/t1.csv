@@ -1,0 +1,38 @@
+Runtime: 8.0.34; OS: Arch Linux
+Provider: EF Core InMemory; zagrijavanje: 600; mjerenje: 7 x 1200 poziva po scenariju
+scenario;rezultati;serija;us/poziv;B/poziv
+Bez filtera, 16 proizvoda;16;1;40.145;41013.2
+Bez filtera, 16 proizvoda;16;2;40.501;41013.2
+Bez filtera, 16 proizvoda;16;3;41.510;41015.8
+Bez filtera, 16 proizvoda;16;4;41.380;41013.2
+Bez filtera, 16 proizvoda;16;5;40.322;41013.2
+Bez filtera, 16 proizvoda;16;6;41.322;41013.2
+Bez filtera, 16 proizvoda;16;7;40.017;41013.2
+Bez filtera, 256 proizvoda;256;1;127.512;227155.4
+Bez filtera, 256 proizvoda;256;2;125.102;227155.4
+Bez filtera, 256 proizvoda;256;3;128.136;227155.4
+Bez filtera, 256 proizvoda;256;4;127.716;227155.4
+Bez filtera, 256 proizvoda;256;5;125.231;227155.4
+Bez filtera, 256 proizvoda;256;6;130.012;227155.4
+Bez filtera, 256 proizvoda;256;7;126.655;227155.4
+Raspon, 16 proizvoda;15;1;89.397;50478.1
+Raspon, 16 proizvoda;15;2;90.487;50474.4
+Raspon, 16 proizvoda;15;3;89.866;50474.9
+Raspon, 16 proizvoda;15;4;90.430;50478.1
+Raspon, 16 proizvoda;15;5;90.319;50474.9
+Raspon, 16 proizvoda;15;6;91.812;50477.6
+Raspon, 16 proizvoda;15;7;91.136;50474.9
+Kombinovani filteri, 256 proizvoda;50;1;233.489;140111.0
+Kombinovani filteri, 256 proizvoda;50;2;235.157;140112.3
+Kombinovani filteri, 256 proizvoda;50;3;235.150;140112.3
+Kombinovani filteri, 256 proizvoda;50;4;231.362;140112.3
+Kombinovani filteri, 256 proizvoda;50;5;233.424;140112.3
+Kombinovani filteri, 256 proizvoda;50;6;234.156;140108.8
+Kombinovani filteri, 256 proizvoda;50;7;233.156;140111.8
+Prazan rezultat, 16 proizvoda;0;1;88.553;41777.6
+Prazan rezultat, 16 proizvoda;0;2;88.951;41780.8
+Prazan rezultat, 16 proizvoda;0;3;88.644;41777.6
+Prazan rezultat, 16 proizvoda;0;4;88.122;41777.6
+Prazan rezultat, 16 proizvoda;0;5;88.861;41780.6
+Prazan rezultat, 16 proizvoda;0;6;87.939;41777.6
+Prazan rezultat, 16 proizvoda;0;7;89.449;41777.1
