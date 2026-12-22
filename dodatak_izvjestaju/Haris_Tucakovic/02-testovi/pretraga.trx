@@ -1,0 +1,603 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="32f11bc3-fea1-4a70-82da-f90e453ca729" name="@harisarch 2026-12-22 14:30:00" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-22T14:30:00.2322555+01:00" queuing="2026-12-22T14:30:00.2322556+01:00" start="2026-12-22T14:29:58.3979444+01:00" finish="2026-12-22T14:30:00.5551700+01:00" />
+  <TestSettings name="default" id="fea06323-9ca2-4978-aea9-587069c8ec2e">
+    <Deployment runDeploymentRoot="_harisarch_2026-12-22_14_30_00" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="8a8babaa-c373-4d9a-8a21-92bb34209768" testId="18a185e8-c013-83fc-9253-a03da952a81f" testName="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;UnknownCategory&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;missing&quot;,&quot;&quot;,&quot;&quot;)" computerName="harisarch" duration="00:00:00.0016733" startTime="2026-12-22T14:30:00.2614218+01:00" endTime="2026-12-22T14:30:00.2631610+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8a8babaa-c373-4d9a-8a21-92bb34209768" />
+    <UnitTestResult executionId="e554795c-d2e0-418a-b1f5-ffb0469e41e9" testId="1d7f8725-3cec-8eed-91c5-25f91c57f239" testName="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;Whitespace&quot;,&quot;   &quot;,&quot;&quot;,&quot;&quot;,&quot;   &quot;,&quot;   &quot;,&quot;1|2|3|4&quot;)" computerName="harisarch" duration="00:00:00.0034969" startTime="2026-12-22T14:30:00.2308566+01:00" endTime="2026-12-22T14:30:00.2344153+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e554795c-d2e0-418a-b1f5-ffb0469e41e9" />
+    <UnitTestResult executionId="1cf57ebc-b4e7-4597-a0cc-a5acb1c30701" testId="1458c85d-3ab5-8d63-8bc2-15d901497afa" testName="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;PriceOverflowMinimum&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;2147483648-30&quot;,&quot;1|2|3|4&quot;)" computerName="harisarch" duration="00:00:00.0189188" startTime="2026-12-22T14:30:00.2813099+01:00" endTime="2026-12-22T14:30:00.3003024+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1cf57ebc-b4e7-4597-a0cc-a5acb1c30701" />
+    <UnitTestResult executionId="c3b8b7de-dcea-496f-a2ad-9c063733e32e" testId="12c03106-db99-8401-a200-c93676b869b1" testName="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;QueryName&quot;,&quot;Rose bouquet&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;1&quot;)" computerName="harisarch" duration="00:00:00.0150019" startTime="2026-12-22T14:30:00.2364467+01:00" endTime="2026-12-22T14:30:00.2515359+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c3b8b7de-dcea-496f-a2ad-9c063733e32e" />
+    <UnitTestResult executionId="aa7921ce-dd80-4928-8632-cac8a87851b9" testId="1d53ac31-470b-85b0-a2e2-7ce256709a20" testName="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;PriceOverflowMaximum&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;10-2147483648&quot;,&quot;1|2|3|4&quot;)" computerName="harisarch" duration="00:00:00.0184804" startTime="2026-12-22T14:30:00.2817507+01:00" endTime="2026-12-22T14:30:00.3003018+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="aa7921ce-dd80-4928-8632-cac8a87851b9" />
+    <UnitTestResult executionId="067079a9-032c-443a-8ca3-3936b4f94058" testId="1cb5131c-e5d1-8fc3-bfc1-d5d5183a8fdd" testName="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;PriceInvalidMinimum&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;bad-20&quot;,&quot;1|2|3|4&quot;)" computerName="harisarch" duration="00:00:00.0014153" startTime="2026-12-22T14:30:00.2745442+01:00" endTime="2026-12-22T14:30:00.2760462+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="067079a9-032c-443a-8ca3-3936b4f94058" />
+    <UnitTestResult executionId="75b89fc3-1e50-4e2a-8761-f118dd2178ee" testId="147b12c8-0d45-8f28-b852-6a6339f6d5aa" testName="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;PriceExactWhitespace&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot; 20 USD &quot;,&quot;2|4&quot;)" computerName="harisarch" duration="00:00:00.0007805" startTime="2026-12-22T14:30:00.2625448+01:00" endTime="2026-12-22T14:30:00.2633620+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="75b89fc3-1e50-4e2a-8761-f118dd2178ee" />
+    <UnitTestResult executionId="a33321b1-24bf-4d7f-9df1-bf14b5c10578" testId="15e2224c-49d8-813d-b22d-cf72f853ddab" testName="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;PriceNoMatch&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;999&quot;,&quot;&quot;)" computerName="harisarch" duration="00:00:00.0008362" startTime="2026-12-22T14:30:00.2629352+01:00" endTime="2026-12-22T14:30:00.2745080+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a33321b1-24bf-4d7f-9df1-bf14b5c10578" />
+    <UnitTestResult executionId="d5f4c3be-381b-4709-a0fa-36597ebd0693" testId="1232659d-6a7b-89b1-8bbf-f6c628be2993" testName="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;CombinedFilters&quot;,&quot;garden&quot;,&quot;rose&quot;,&quot;red&quot;,&quot;single&quot;,&quot;10-20 USD&quot;,&quot;4&quot;)" computerName="harisarch" duration="00:00:00.0084788" startTime="2026-12-22T14:30:00.2784172+01:00" endTime="2026-12-22T14:30:00.2869383+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d5f4c3be-381b-4709-a0fa-36597ebd0693" />
+    <UnitTestResult executionId="0a28a0ca-e2a7-467c-bbc0-7bb470b048e3" testId="1502e199-e62c-8475-a6d8-fd7f74a9c7c5" testName="SearchResults_NoMatches_OmitsPriceStatistics (True,&quot;Not found&quot;)" computerName="harisarch" duration="00:00:00.6639808" startTime="2026-12-22T14:29:59.5729096+01:00" endTime="2026-12-22T14:30:00.2514662+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0a28a0ca-e2a7-467c-bbc0-7bb470b048e3" />
+    <UnitTestResult executionId="efeba566-8405-4e15-9d3a-e64dda890016" testId="16b9f34a-e824-8623-aee3-37a803a87a10" testName="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;UppercaseFlowerType&quot;,&quot;&quot;,&quot;ROSE&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;)" computerName="harisarch" duration="00:00:00.0015059" startTime="2026-12-22T14:30:00.2581862+01:00" endTime="2026-12-22T14:30:00.2597557+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="efeba566-8405-4e15-9d3a-e64dda890016" />
+    <UnitTestResult executionId="a8444512-63b6-47ce-865c-f0daf8083524" testId="14df82d3-155e-839b-b8ea-335a311f4f06" testName="SearchResults_PriceSequence_ReturnsExpectedStatistics ([20,10],10,20,15,30)" computerName="harisarch" duration="00:00:00.6192904" startTime="2026-12-22T14:29:59.5721504+01:00" endTime="2026-12-22T14:30:00.2067956+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a8444512-63b6-47ce-865c-f0daf8083524" />
+    <UnitTestResult executionId="6bffc75c-3e56-47a1-a938-a32e659755fd" testId="19dc0c93-c352-8511-af1d-555e7b35e78a" testName="SearchResults_IndependentFilterPaths_ReturnTheSameSingleMatch (null,null,null,null,&quot;10-bad&quot;)" computerName="harisarch" duration="00:00:00.0015330" startTime="2026-12-22T14:30:00.2103685+01:00" endTime="2026-12-22T14:30:00.2119664+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6bffc75c-3e56-47a1-a938-a32e659755fd" />
+    <UnitTestResult executionId="4604e4aa-69df-4ee9-9f35-e4e934564511" testId="13a2ba6b-7561-8198-9074-d9bcd5bfb4ac" testName="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;QueryNoMatch&quot;,&quot;missing&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;)" computerName="harisarch" duration="00:00:00.0008607" startTime="2026-12-22T14:30:00.2539159+01:00" endTime="2026-12-22T14:30:00.2548136+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4604e4aa-69df-4ee9-9f35-e4e934564511" />
+    <UnitTestResult executionId="1546c60a-14ed-4721-bd2a-e051fd7ed417" testId="10c4e048-9e9a-8850-bb98-f45faf1be220" testName="SearchResults_IndependentFilterPaths_ReturnTheSameSingleMatch (null,null,&quot;red&quot;,null,null)" computerName="harisarch" duration="00:00:00.6635709" startTime="2026-12-22T14:29:59.5742877+01:00" endTime="2026-12-22T14:30:00.2510737+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1546c60a-14ed-4721-bd2a-e051fd7ed417" />
+    <UnitTestResult executionId="075f3ec7-2c37-4984-b953-747e6c9dc655" testId="1db35b5c-e1a2-884e-95a8-72a618938c60" testName="SearchResults_PriceSequence_ReturnsExpectedStatistics ([20.5,10.25,30.75,20.5],10.25,30.75,20.5,82)" computerName="harisarch" duration="00:00:00.6192662" startTime="2026-12-22T14:29:59.5762263+01:00" endTime="2026-12-22T14:30:00.2067900+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="075f3ec7-2c37-4984-b953-747e6c9dc655" />
+    <UnitTestResult executionId="b2d6cea6-c27f-44a6-a6a9-549346509c6f" testId="1136a512-5cae-8518-86da-a4eb647256de" testName="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;PriceInclusiveRange&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;10-20 USD&quot;,&quot;1|2|4&quot;)" computerName="harisarch" duration="00:00:00.0016210" startTime="2026-12-22T14:30:00.2607003+01:00" endTime="2026-12-22T14:30:00.2623787+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b2d6cea6-c27f-44a6-a6a9-549346509c6f" />
+    <UnitTestResult executionId="47f9075e-646e-4abd-9f61-52a40a0897f5" testId="155c1636-36c8-8cc5-ae49-968d2e442dbc" testName="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;PriceExact&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;20 USD&quot;,&quot;2|4&quot;)" computerName="harisarch" duration="00:00:00.0007472" startTime="2026-12-22T14:30:00.2623129+01:00" endTime="2026-12-22T14:30:00.2631025+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="47f9075e-646e-4abd-9f61-52a40a0897f5" />
+    <UnitTestResult executionId="c043e9bf-58ee-4658-81ae-e1b5682c3c5b" testId="1c66620c-1e7b-8bbb-bedc-c24d5a1f9cf8" testName="SearchResults_IndependentFilterPaths_ReturnTheSameSingleMatch (null,null,null,null,null)" computerName="harisarch" duration="00:00:00.6174109" startTime="2026-12-22T14:29:59.5771099+01:00" endTime="2026-12-22T14:30:00.2049362+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c043e9bf-58ee-4658-81ae-e1b5682c3c5b" />
+    <UnitTestResult executionId="5e643ece-45ff-4bc8-87df-d75c2c6ee9d7" testId="182b43ba-b642-8793-a91b-dd1e190b2328" testName="SearchResults_EmptyFilterLists_ReturnsAllProducts" computerName="harisarch" duration="00:00:00.0194937" startTime="2026-12-22T14:30:00.2847469+01:00" endTime="2026-12-22T14:30:00.3042909+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5e643ece-45ff-4bc8-87df-d75c2c6ee9d7" />
+    <UnitTestResult executionId="9f06f46d-a8ce-4bdf-853b-6203d284879e" testId="18166997-eedd-8175-bd07-84d964d7796d" testName="SearchResults_IndependentFilterPaths_ReturnTheSameSingleMatch (null,null,null,null,&quot;bad-20&quot;)" computerName="harisarch" duration="00:00:00.0009883" startTime="2026-12-22T14:30:00.2099146+01:00" endTime="2026-12-22T14:30:00.2109561+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9f06f46d-a8ce-4bdf-853b-6203d284879e" />
+    <UnitTestResult executionId="081d3707-9c15-4ac4-9ecc-19baff67c84b" testId="199387d1-9292-8e9e-9262-1a727d972a0f" testName="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;PriceDecimalUnsupported&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;20.5&quot;,&quot;1|2|3|4&quot;)" computerName="harisarch" duration="00:00:00.0015096" startTime="2026-12-22T14:30:00.2779801+01:00" endTime="2026-12-22T14:30:00.2795780+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="081d3707-9c15-4ac4-9ecc-19baff67c84b" />
+    <UnitTestResult executionId="f3efc63c-d0bf-4723-9fc7-7c366fc203e2" testId="1082dea4-7c18-84bb-b44b-6ba98650c2b8" testName="SearchResults_PriceSequence_ReturnsExpectedStatistics ([10,20],10,20,15,30)" computerName="harisarch" duration="00:00:00.6192909" startTime="2026-12-22T14:29:59.5753464+01:00" endTime="2026-12-22T14:30:00.2067818+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f3efc63c-d0bf-4723-9fc7-7c366fc203e2" />
+    <UnitTestResult executionId="8171b998-3405-404a-9298-5272662eb7f9" testId="1918932e-f186-8f76-b158-53aa291240f5" testName="SearchResults_LegacyPriceFormats_PreserveProductSelection (&quot;10--20&quot;,&quot;1,2,3,4&quot;)" computerName="harisarch" duration="00:00:00.0156335" startTime="2026-12-22T14:30:00.2186357+01:00" endTime="2026-12-22T14:30:00.2343872+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8171b998-3405-404a-9298-5272662eb7f9" />
+    <UnitTestResult executionId="0e1da1d1-e629-4899-96ad-27068311f2d0" testId="1d2608ec-2146-8c63-b9c6-b054e7030304" testName="SearchResults_IndependentFilterPaths_ReturnTheSameSingleMatch (null,null,null,null,&quot;bad&quot;)" computerName="harisarch" duration="00:00:00.1156630" startTime="2026-12-22T14:30:00.0886532+01:00" endTime="2026-12-22T14:30:00.2049388+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0e1da1d1-e629-4899-96ad-27068311f2d0" />
+    <UnitTestResult executionId="36b7a49f-2e83-49a3-b31b-b8cf718615d8" testId="1c447419-c8cb-8ad1-8da2-b070510f2558" testName="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;PriceSinglePointRange&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;20-20&quot;,&quot;2|4&quot;)" computerName="harisarch" duration="00:00:00.0007651" startTime="2026-12-22T14:30:00.2609528+01:00" endTime="2026-12-22T14:30:00.2617527+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="36b7a49f-2e83-49a3-b31b-b8cf718615d8" />
+    <UnitTestResult executionId="4d42527d-3e48-4d71-8cb0-a7db577c3aab" testId="19fe8bea-d60b-8487-8869-201b5f76c6e5" testName="SearchResults_CombinedFilters_SummarizesOnlyMatchingProducts" computerName="harisarch" duration="00:00:00.6643385" startTime="2026-12-22T14:29:59.5755889+01:00" endTime="2026-12-22T14:30:00.2518604+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4d42527d-3e48-4d71-8cb0-a7db577c3aab" />
+    <UnitTestResult executionId="1af6aa1f-861b-41e8-a5e3-a900395193f6" testId="1785be34-c587-8812-a2ff-89d26b42b2ef" testName="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;QueryDescription&quot;,&quot;Sunny&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;2&quot;)" computerName="harisarch" duration="00:00:00.0146869" startTime="2026-12-22T14:30:00.2368693+01:00" endTime="2026-12-22T14:30:00.2516269+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1af6aa1f-861b-41e8-a5e3-a900395193f6" />
+    <UnitTestResult executionId="e9d2d579-06a6-465e-8d35-bf0335dc0f6c" testId="174e2cde-03e1-87a3-9a95-abe609e66c3f" testName="SearchResults_PriceSequence_ReturnsExpectedStatistics ([20,20],20,20,20,40)" computerName="harisarch" duration="00:00:00.6192842" startTime="2026-12-22T14:29:59.5766526+01:00" endTime="2026-12-22T14:30:00.2067846+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e9d2d579-06a6-465e-8d35-bf0335dc0f6c" />
+    <UnitTestResult executionId="f6a38639-b9c2-42c8-99ed-35ed6c1f5e9c" testId="1ecf8429-8285-83c9-bb1f-808ed78bf70b" testName="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;UnknownColor&quot;,&quot;&quot;,&quot;&quot;,&quot;blue&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;)" computerName="harisarch" duration="00:00:00.0022158" startTime="2026-12-22T14:30:00.2590104+01:00" endTime="2026-12-22T14:30:00.2612988+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f6a38639-b9c2-42c8-99ed-35ed6c1f5e9c" />
+    <UnitTestResult executionId="2f146af9-5acf-4b58-9c43-50eee33102fb" testId="11526dd1-3984-89a9-9f77-1ea1b4971ba4" testName="SearchResults_NoMatches_OmitsPriceStatistics (False,null)" computerName="harisarch" duration="00:00:00.6066879" startTime="2026-12-22T14:29:59.5710398+01:00" endTime="2026-12-22T14:30:00.1960232+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2f146af9-5acf-4b58-9c43-50eee33102fb" />
+    <UnitTestResult executionId="cc413438-f58f-4c8d-b787-759d98ccec9b" testId="1c8f7c8f-e752-8adf-abba-f8ff68a5c3e3" testName="SearchResults_IndependentFilterPaths_ReturnTheSameSingleMatch (null,&quot;rose&quot;,null,null,null)" computerName="harisarch" duration="00:00:00.6645678" startTime="2026-12-22T14:29:59.5747326+01:00" endTime="2026-12-22T14:30:00.2520828+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cc413438-f58f-4c8d-b787-759d98ccec9b" />
+    <UnitTestResult executionId="2ef4b215-e609-4102-a3fc-039832956b99" testId="141e55c0-9fb3-87a8-9b21-253d8966884a" testName="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;PriceZero&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;0&quot;,&quot;&quot;)" computerName="harisarch" duration="00:00:00.0025209" startTime="2026-12-22T14:30:00.2750825+01:00" endTime="2026-12-22T14:30:00.2776668+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2ef4b215-e609-4102-a3fc-039832956b99" />
+    <UnitTestResult executionId="b715d545-0f11-4111-a221-572b93a6dc21" testId="1cbc1f50-002a-826c-95ae-14817951b026" testName="SearchResults_LegacyPriceFormats_PreserveProductSelection (&quot;20 usd&quot;,&quot;1,2,3,4&quot;)" computerName="harisarch" duration="00:00:00.0039793" startTime="2026-12-22T14:30:00.2303030+01:00" endTime="2026-12-22T14:30:00.2343842+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b715d545-0f11-4111-a221-572b93a6dc21" />
+    <UnitTestResult executionId="c388f78b-2c9f-41a0-b6ea-13ad30c7c9b9" testId="1af336af-3a4c-8594-839b-f4d5d7622493" testName="SearchResults_LegacyPriceFormats_PreserveProductSelection (&quot;USD20USD&quot;,&quot;2,4&quot;)" computerName="harisarch" duration="00:00:00.0349776" startTime="2026-12-22T14:30:00.2158766+01:00" endTime="2026-12-22T14:30:00.2509420+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c388f78b-2c9f-41a0-b6ea-13ad30c7c9b9" />
+    <UnitTestResult executionId="7c061600-2d15-4ebb-8bfc-3ca0d82c94b7" testId="1483a425-06ae-8e44-8539-e8dc13a8d903" testName="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;Color&quot;,&quot;&quot;,&quot;&quot;,&quot;red&quot;,&quot;&quot;,&quot;&quot;,&quot;1|4&quot;)" computerName="harisarch" duration="00:00:00.0008562" startTime="2026-12-22T14:30:00.2583482+01:00" endTime="2026-12-22T14:30:00.2592425+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7c061600-2d15-4ebb-8bfc-3ca0d82c94b7" />
+    <UnitTestResult executionId="22db0362-3803-4a1b-994e-3a735fc156b3" testId="1ced44be-4f5b-80c2-befa-34d1676f0d5e" testName="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;NoFilters&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;1|2|3|4&quot;)" computerName="harisarch" duration="00:00:00.0044736" startTime="2026-12-22T14:30:00.2298749+01:00" endTime="2026-12-22T14:30:00.2344372+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="22db0362-3803-4a1b-994e-3a735fc156b3" />
+    <UnitTestResult executionId="1a803ac2-f166-4336-a849-e6d204bc9d99" testId="1680a70b-7155-881c-a72e-2e14e00645a2" testName="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;UppercaseColor&quot;,&quot;&quot;,&quot;&quot;,&quot;RED&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;)" computerName="harisarch" duration="00:00:00.0020456" startTime="2026-12-22T14:30:00.2760125+01:00" endTime="2026-12-22T14:30:00.2781363+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1a803ac2-f166-4336-a849-e6d204bc9d99" />
+    <UnitTestResult executionId="2d66338f-57fa-4cc8-b29f-9d32abdadc4d" testId="1b689f1c-a570-8304-80a8-285774ae4d20" testName="SearchResults_LegacyPriceFormats_PreserveProductSelection (&quot;2USD0&quot;,&quot;2,4&quot;)" computerName="harisarch" duration="00:00:00.0352366" startTime="2026-12-22T14:30:00.2155998+01:00" endTime="2026-12-22T14:30:00.2509215+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2d66338f-57fa-4cc8-b29f-9d32abdadc4d" />
+    <UnitTestResult executionId="a3cff3f5-80b6-44f3-9dd3-74e9dc5d3e2b" testId="152e3647-f319-8efe-979b-39c3d3ed7b86" testName="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;CategoryCaseInsensitive&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;bOuQuEt&quot;,&quot;&quot;,&quot;1|2&quot;)" computerName="harisarch" duration="00:00:00.0007403" startTime="2026-12-22T14:30:00.2602598+01:00" endTime="2026-12-22T14:30:00.2610411+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a3cff3f5-80b6-44f3-9dd3-74e9dc5d3e2b" />
+    <UnitTestResult executionId="88fc0815-998f-4361-a7e0-ca4973f848a8" testId="120a9a03-b135-8be7-aadf-59cdbefcac1a" testName="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;QueryColor&quot;,&quot;Red&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;1|4&quot;)" computerName="harisarch" duration="00:00:00.0138748" startTime="2026-12-22T14:30:00.2376283+01:00" endTime="2026-12-22T14:30:00.2515824+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="88fc0815-998f-4361-a7e0-ca4973f848a8" />
+    <UnitTestResult executionId="3e6b0769-d0f2-4bc5-8445-45773027e054" testId="13fb1bef-cc82-8795-8fc4-d1d59c5e6e35" testName="SearchResults_EmptyDatabase_ReturnsEmptyList" computerName="harisarch" duration="00:00:00.0184716" startTime="2026-12-22T14:30:00.2855872+01:00" endTime="2026-12-22T14:30:00.3041145+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3e6b0769-d0f2-4bc5-8445-45773027e054" />
+    <UnitTestResult executionId="643bce7b-f1df-469f-8ee0-f773cfb82a70" testId="175e8823-00cf-85c8-9fd6-6a638ce28a82" testName="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;PriceMalformedRange&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;10-20-30&quot;,&quot;1|2|3|4&quot;)" computerName="harisarch" duration="00:00:00.0014387" startTime="2026-12-22T14:30:00.2600270+01:00" endTime="2026-12-22T14:30:00.2615350+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="643bce7b-f1df-469f-8ee0-f773cfb82a70" />
+    <UnitTestResult executionId="338baf69-3907-424c-b0e2-a8afb03cff19" testId="151fb949-fa94-8a5b-8fd4-5282b540543f" testName="SearchResults_IndependentFilterPaths_ReturnTheSameSingleMatch (null,&quot;&quot;,null,null,null)" computerName="harisarch" duration="00:00:00.6173873" startTime="2026-12-22T14:29:59.5738508+01:00" endTime="2026-12-22T14:30:00.2049347+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="338baf69-3907-424c-b0e2-a8afb03cff19" />
+    <UnitTestResult executionId="42f2eccc-7b7e-43d4-89aa-78e1d0be7a29" testId="14379851-bd04-8d02-924e-8bcdae3c2f5a" testName="SearchResults_IndependentFilterPaths_ReturnTheSameSingleMatch (null,null,null,null,&quot;20&quot;)" computerName="harisarch" duration="00:00:00.0339064" startTime="2026-12-22T14:30:00.2169231+01:00" endTime="2026-12-22T14:30:00.2509355+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="42f2eccc-7b7e-43d4-89aa-78e1d0be7a29" />
+    <UnitTestResult executionId="1df1e3bc-05ea-4bfb-ab46-16ec76e6abcd" testId="138bbe9a-947a-8b87-a3cc-138cacbf271d" testName="SearchResults_IndependentFilterPaths_ReturnTheSameSingleMatch (null,null,null,&quot;bouquet&quot;,null)" computerName="harisarch" duration="00:00:00.6634007" startTime="2026-12-22T14:29:59.5750720+01:00" endTime="2026-12-22T14:30:00.2509132+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1df1e3bc-05ea-4bfb-ab46-16ec76e6abcd" />
+    <UnitTestResult executionId="80d57260-612f-4c73-9ab8-46230ca7901d" testId="11f98fc2-83af-8971-b051-316d13b5afad" testName="SearchResults_LegacyPriceFormats_PreserveProductSelection (&quot;10-2USD0 USD&quot;,&quot;1,2,4&quot;)" computerName="harisarch" duration="00:00:00.0343998" startTime="2026-12-22T14:30:00.2164504+01:00" endTime="2026-12-22T14:30:00.2509196+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="80d57260-612f-4c73-9ab8-46230ca7901d" />
+    <UnitTestResult executionId="8bca65e1-08fd-4192-832f-7d89da4776c1" testId="1bb569d3-c0a0-8143-bc16-79ba12ff7ad6" testName="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;MultipleColors&quot;,&quot;&quot;,&quot;&quot;,&quot;red|white&quot;,&quot;&quot;,&quot;&quot;,&quot;1|3|4&quot;)" computerName="harisarch" duration="00:00:00.0007952" startTime="2026-12-22T14:30:00.2585564+01:00" endTime="2026-12-22T14:30:00.2593883+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8bca65e1-08fd-4192-832f-7d89da4776c1" />
+    <UnitTestResult executionId="6d2dbd99-ffd1-48b1-8d3d-77395c05c32e" testId="11fb382f-1e40-8680-b128-b58b3337a3c7" testName="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;PriceInvalidMaximum&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;10-bad&quot;,&quot;1|2|3|4&quot;)" computerName="harisarch" duration="00:00:00.0060128" startTime="2026-12-22T14:30:00.2804618+01:00" endTime="2026-12-22T14:30:00.2865410+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6d2dbd99-ffd1-48b1-8d3d-77395c05c32e" />
+    <UnitTestResult executionId="6e32fcb9-6244-4f28-b2c0-2aa32b77dcab" testId="105f5196-3e01-8b3d-a476-90f51723a091" testName="SearchResults_IndependentFilterPaths_ReturnTheSameSingleMatch (null,null,null,null,&quot;10-20-30&quot;)" computerName="harisarch" duration="00:00:00.0016413" startTime="2026-12-22T14:30:00.2096939+01:00" endTime="2026-12-22T14:30:00.2114305+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6e32fcb9-6244-4f28-b2c0-2aa32b77dcab" />
+    <UnitTestResult executionId="e1e18c0c-591f-403d-a171-faeaad96c140" testId="103f596e-bf20-8449-8aa9-f50f31e3fff4" testName="SearchResults_NullFilters_ReturnsAllProducts" computerName="harisarch" duration="00:00:00.0200109" startTime="2026-12-22T14:30:00.2843794+01:00" endTime="2026-12-22T14:30:00.3044667+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e1e18c0c-591f-403d-a171-faeaad96c140" />
+    <UnitTestResult executionId="66e41ce8-a3a1-43cb-8554-8ea1cbf9ce84" testId="10bd9707-f43e-86c4-8433-b7b5e23f0e8f" testName="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;PriceReversedRange&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;30-10&quot;,&quot;&quot;)" computerName="harisarch" duration="00:00:00.0015598" startTime="2026-12-22T14:30:00.2618548+01:00" endTime="2026-12-22T14:30:00.2634781+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="66e41ce8-a3a1-43cb-8554-8ea1cbf9ce84" />
+    <UnitTestResult executionId="543cd417-3561-494d-b0e8-db9cb21e509b" testId="1337f903-c23b-80d9-b440-431023692de3" testName="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;QueryFlowerType&quot;,&quot;Lily&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;3&quot;)" computerName="harisarch" duration="00:00:00.0142819" startTime="2026-12-22T14:30:00.2371985+01:00" endTime="2026-12-22T14:30:00.2515598+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="543cd417-3561-494d-b0e8-db9cb21e509b" />
+    <UnitTestResult executionId="fb3b0e6a-e666-479f-8fc6-3d963b86ddde" testId="1a828e91-45c1-8fc3-a7a9-44cb3f2c0c79" testName="SearchResults_IndependentFilterPaths_ReturnTheSameSingleMatch (&quot;Target&quot;,null,null,null,null)" computerName="harisarch" duration="00:00:00.6640582" startTime="2026-12-22T14:29:59.5733705+01:00" endTime="2026-12-22T14:30:00.2515552+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fb3b0e6a-e666-479f-8fc6-3d963b86ddde" />
+    <UnitTestResult executionId="d482b7c1-e6a2-4f76-9faf-785f1cfbee99" testId="1c9abec0-dd80-8ec7-9596-e66759ecd753" testName="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;UnknownFlowerType&quot;,&quot;&quot;,&quot;orchid&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;)" computerName="harisarch" duration="00:00:00.0015850" startTime="2026-12-22T14:30:00.2532666+01:00" endTime="2026-12-22T14:30:00.2549153+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d482b7c1-e6a2-4f76-9faf-785f1cfbee99" />
+    <UnitTestResult executionId="3c638df0-2520-459c-9415-b705794cee02" testId="132ef443-8b38-8524-a26c-628eef83b2d4" testName="SearchResults_LegacyPriceFormats_PreserveProductSelection (&quot;+20 USD &quot;,&quot;2,4&quot;)" computerName="harisarch" duration="00:00:00.0346515" startTime="2026-12-22T14:30:00.2162032+01:00" endTime="2026-12-22T14:30:00.2509155+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3c638df0-2520-459c-9415-b705794cee02" />
+    <UnitTestResult executionId="9b9aee2f-4297-4981-ae5f-8a146c7b20af" testId="15609818-228e-8296-8cf1-397a1663c298" testName="SearchResults_IndependentFilterPaths_ReturnTheSameSingleMatch (null,null,null,null,&quot;10-20&quot;)" computerName="harisarch" duration="00:00:00.0317207" startTime="2026-12-22T14:30:00.2191093+01:00" endTime="2026-12-22T14:30:00.2509171+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9b9aee2f-4297-4981-ae5f-8a146c7b20af" />
+    <UnitTestResult executionId="86fcb99e-d07f-47e0-9aef-43849f9022d0" testId="16c92937-a365-8249-a83d-fb34114894e5" testName="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;PriceInvalidExact&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;invalid&quot;,&quot;1|2|3|4&quot;)" computerName="harisarch" duration="00:00:00.0219657" startTime="2026-12-22T14:30:00.2822068+01:00" endTime="2026-12-22T14:30:00.3042359+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="86fcb99e-d07f-47e0-9aef-43849f9022d0" />
+    <UnitTestResult executionId="cff83284-e5a5-45d7-b0c3-2e4605c3d500" testId="1c3e7219-8de3-8bc8-8c5c-caba3351def2" testName="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;CombinedFiltersNoMatch&quot;,&quot;garden&quot;,&quot;rose&quot;,&quot;red&quot;,&quot;bouquet&quot;,&quot;20 USD&quot;,&quot;&quot;)" computerName="harisarch" duration="00:00:00.0276322" startTime="2026-12-22T14:30:00.2840275+01:00" endTime="2026-12-22T14:30:00.3127735+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cff83284-e5a5-45d7-b0c3-2e4605c3d500" />
+    <UnitTestResult executionId="f38c1d20-ab35-461e-84be-7f1289ddbf3d" testId="125b28a7-df44-83ac-ab44-9874e5515ca0" testName="SearchResults_PriceSequence_ReturnsExpectedStatistics ([20],20,20,20,20)" computerName="harisarch" duration="00:00:00.6192975" startTime="2026-12-22T14:29:59.5716912+01:00" endTime="2026-12-22T14:30:00.2067846+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f38c1d20-ab35-461e-84be-7f1289ddbf3d" />
+    <UnitTestResult executionId="64be97b8-c594-4bcc-aee8-d6c20594c6aa" testId="1e4051fe-a783-868e-9c4b-4c8674f9c332" testName="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;FlowerType&quot;,&quot;&quot;,&quot;rose&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;1|4&quot;)" computerName="harisarch" duration="00:00:00.0016222" startTime="2026-12-22T14:30:00.2567287+01:00" endTime="2026-12-22T14:30:00.2584171+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="64be97b8-c594-4bcc-aee8-d6c20594c6aa" />
+    <UnitTestResult executionId="3fd6959f-00b5-4485-a607-23a902d6d8d8" testId="14dbe80e-806a-8d5d-adc5-af5f1a3f9ed3" testName="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;MultipleFlowerTypes&quot;,&quot;&quot;,&quot;rose|lily&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;1|3|4&quot;)" computerName="harisarch" duration="00:00:00.0010312" startTime="2026-12-22T14:30:00.2524496+01:00" endTime="2026-12-22T14:30:00.2535269+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3fd6959f-00b5-4485-a607-23a902d6d8d8" />
+    <UnitTestResult executionId="70d7705b-92f0-4b60-8894-c92cf9c449ee" testId="19e839ea-b132-88d2-a477-27a62af1ba65" testName="SearchResults_IndependentFilterPaths_ReturnTheSameSingleMatch (null,null,&quot;&quot;,null,null)" computerName="harisarch" duration="00:00:00.6174202" startTime="2026-12-22T14:29:59.5760122+01:00" endTime="2026-12-22T14:30:00.2049383+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="70d7705b-92f0-4b60-8894-c92cf9c449ee" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="SearchResults_PriceSequence_ReturnsExpectedStatistics ([20,20],20,20,20,40)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="174e2cde-03e1-87a3-9a95-abe609e66c3f">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="e9d2d579-06a6-465e-8d35-bf0335dc0f6c" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_PriceSequence_ReturnsExpectedStatistics" />
+    </UnitTest>
+    <UnitTest name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;PriceNoMatch&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;999&quot;,&quot;&quot;)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="15e2224c-49d8-813d-b22d-cf72f853ddab">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="a33321b1-24bf-4d7f-9df1-bf14b5c10578" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData" />
+    </UnitTest>
+    <UnitTest name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;NoFilters&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;1|2|3|4&quot;)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="1ced44be-4f5b-80c2-befa-34d1676f0d5e">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="22db0362-3803-4a1b-994e-3a735fc156b3" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData" />
+    </UnitTest>
+    <UnitTest name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;QueryColor&quot;,&quot;Red&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;1|4&quot;)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="120a9a03-b135-8be7-aadf-59cdbefcac1a">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="88fc0815-998f-4361-a7e0-ca4973f848a8" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData" />
+    </UnitTest>
+    <UnitTest name="SearchResults_PriceSequence_ReturnsExpectedStatistics ([20],20,20,20,20)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="125b28a7-df44-83ac-ab44-9874e5515ca0">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="f38c1d20-ab35-461e-84be-7f1289ddbf3d" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_PriceSequence_ReturnsExpectedStatistics" />
+    </UnitTest>
+    <UnitTest name="SearchResults_LegacyPriceFormats_PreserveProductSelection (&quot;10--20&quot;,&quot;1,2,3,4&quot;)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="1918932e-f186-8f76-b158-53aa291240f5">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="8171b998-3405-404a-9298-5272662eb7f9" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_LegacyPriceFormats_PreserveProductSelection" />
+    </UnitTest>
+    <UnitTest name="SearchResults_PriceSequence_ReturnsExpectedStatistics ([20,10],10,20,15,30)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="14df82d3-155e-839b-b8ea-335a311f4f06">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="a8444512-63b6-47ce-865c-f0daf8083524" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_PriceSequence_ReturnsExpectedStatistics" />
+    </UnitTest>
+    <UnitTest name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;UppercaseFlowerType&quot;,&quot;&quot;,&quot;ROSE&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="16b9f34a-e824-8623-aee3-37a803a87a10">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="efeba566-8405-4e15-9d3a-e64dda890016" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData" />
+    </UnitTest>
+    <UnitTest name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;PriceExactWhitespace&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot; 20 USD &quot;,&quot;2|4&quot;)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="147b12c8-0d45-8f28-b852-6a6339f6d5aa">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="75b89fc3-1e50-4e2a-8761-f118dd2178ee" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData" />
+    </UnitTest>
+    <UnitTest name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;CategoryCaseInsensitive&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;bOuQuEt&quot;,&quot;&quot;,&quot;1|2&quot;)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="152e3647-f319-8efe-979b-39c3d3ed7b86">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="a3cff3f5-80b6-44f3-9dd3-74e9dc5d3e2b" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData" />
+    </UnitTest>
+    <UnitTest name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;CombinedFilters&quot;,&quot;garden&quot;,&quot;rose&quot;,&quot;red&quot;,&quot;single&quot;,&quot;10-20 USD&quot;,&quot;4&quot;)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="1232659d-6a7b-89b1-8bbf-f6c628be2993">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="d5f4c3be-381b-4709-a0fa-36597ebd0693" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData" />
+    </UnitTest>
+    <UnitTest name="SearchResults_PriceSequence_ReturnsExpectedStatistics ([10,20],10,20,15,30)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="1082dea4-7c18-84bb-b44b-6ba98650c2b8">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="f3efc63c-d0bf-4723-9fc7-7c366fc203e2" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_PriceSequence_ReturnsExpectedStatistics" />
+    </UnitTest>
+    <UnitTest name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;PriceMalformedRange&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;10-20-30&quot;,&quot;1|2|3|4&quot;)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="175e8823-00cf-85c8-9fd6-6a638ce28a82">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="643bce7b-f1df-469f-8ee0-f773cfb82a70" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData" />
+    </UnitTest>
+    <UnitTest name="SearchResults_IndependentFilterPaths_ReturnTheSameSingleMatch (null,null,null,null,&quot;10-20-30&quot;)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="105f5196-3e01-8b3d-a476-90f51723a091">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="6e32fcb9-6244-4f28-b2c0-2aa32b77dcab" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_IndependentFilterPaths_ReturnTheSameSingleMatch" />
+    </UnitTest>
+    <UnitTest name="SearchResults_EmptyFilterLists_ReturnsAllProducts" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="182b43ba-b642-8793-a91b-dd1e190b2328">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="5e643ece-45ff-4bc8-87df-d75c2c6ee9d7" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_EmptyFilterLists_ReturnsAllProducts" />
+    </UnitTest>
+    <UnitTest name="SearchResults_PriceSequence_ReturnsExpectedStatistics ([20.5,10.25,30.75,20.5],10.25,30.75,20.5,82)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="1db35b5c-e1a2-884e-95a8-72a618938c60">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="075f3ec7-2c37-4984-b953-747e6c9dc655" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_PriceSequence_ReturnsExpectedStatistics" />
+    </UnitTest>
+    <UnitTest name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;PriceOverflowMinimum&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;2147483648-30&quot;,&quot;1|2|3|4&quot;)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="1458c85d-3ab5-8d63-8bc2-15d901497afa">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="1cf57ebc-b4e7-4597-a0cc-a5acb1c30701" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData" />
+    </UnitTest>
+    <UnitTest name="SearchResults_IndependentFilterPaths_ReturnTheSameSingleMatch (&quot;Target&quot;,null,null,null,null)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="1a828e91-45c1-8fc3-a7a9-44cb3f2c0c79">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="fb3b0e6a-e666-479f-8fc6-3d963b86ddde" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_IndependentFilterPaths_ReturnTheSameSingleMatch" />
+    </UnitTest>
+    <UnitTest name="SearchResults_EmptyDatabase_ReturnsEmptyList" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="13fb1bef-cc82-8795-8fc4-d1d59c5e6e35">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="3e6b0769-d0f2-4bc5-8445-45773027e054" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_EmptyDatabase_ReturnsEmptyList" />
+    </UnitTest>
+    <UnitTest name="SearchResults_IndependentFilterPaths_ReturnTheSameSingleMatch (null,null,null,null,&quot;bad-20&quot;)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="18166997-eedd-8175-bd07-84d964d7796d">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="9f06f46d-a8ce-4bdf-853b-6203d284879e" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_IndependentFilterPaths_ReturnTheSameSingleMatch" />
+    </UnitTest>
+    <UnitTest name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;PriceInvalidMaximum&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;10-bad&quot;,&quot;1|2|3|4&quot;)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="11fb382f-1e40-8680-b128-b58b3337a3c7">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="6d2dbd99-ffd1-48b1-8d3d-77395c05c32e" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData" />
+    </UnitTest>
+    <UnitTest name="SearchResults_IndependentFilterPaths_ReturnTheSameSingleMatch (null,null,null,null,&quot;10-20&quot;)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="15609818-228e-8296-8cf1-397a1663c298">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="9b9aee2f-4297-4981-ae5f-8a146c7b20af" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_IndependentFilterPaths_ReturnTheSameSingleMatch" />
+    </UnitTest>
+    <UnitTest name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;CombinedFiltersNoMatch&quot;,&quot;garden&quot;,&quot;rose&quot;,&quot;red&quot;,&quot;bouquet&quot;,&quot;20 USD&quot;,&quot;&quot;)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="1c3e7219-8de3-8bc8-8c5c-caba3351def2">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="cff83284-e5a5-45d7-b0c3-2e4605c3d500" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData" />
+    </UnitTest>
+    <UnitTest name="SearchResults_LegacyPriceFormats_PreserveProductSelection (&quot;20 usd&quot;,&quot;1,2,3,4&quot;)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="1cbc1f50-002a-826c-95ae-14817951b026">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="b715d545-0f11-4111-a221-572b93a6dc21" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_LegacyPriceFormats_PreserveProductSelection" />
+    </UnitTest>
+    <UnitTest name="SearchResults_NoMatches_OmitsPriceStatistics (False,null)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="11526dd1-3984-89a9-9f77-1ea1b4971ba4">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="2f146af9-5acf-4b58-9c43-50eee33102fb" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_NoMatches_OmitsPriceStatistics" />
+    </UnitTest>
+    <UnitTest name="SearchResults_CombinedFilters_SummarizesOnlyMatchingProducts" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="19fe8bea-d60b-8487-8869-201b5f76c6e5">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="4d42527d-3e48-4d71-8cb0-a7db577c3aab" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_CombinedFilters_SummarizesOnlyMatchingProducts" />
+    </UnitTest>
+    <UnitTest name="SearchResults_LegacyPriceFormats_PreserveProductSelection (&quot;2USD0&quot;,&quot;2,4&quot;)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="1b689f1c-a570-8304-80a8-285774ae4d20">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="2d66338f-57fa-4cc8-b29f-9d32abdadc4d" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_LegacyPriceFormats_PreserveProductSelection" />
+    </UnitTest>
+    <UnitTest name="SearchResults_LegacyPriceFormats_PreserveProductSelection (&quot;USD20USD&quot;,&quot;2,4&quot;)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="1af336af-3a4c-8594-839b-f4d5d7622493">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="c388f78b-2c9f-41a0-b6ea-13ad30c7c9b9" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_LegacyPriceFormats_PreserveProductSelection" />
+    </UnitTest>
+    <UnitTest name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;Whitespace&quot;,&quot;   &quot;,&quot;&quot;,&quot;&quot;,&quot;   &quot;,&quot;   &quot;,&quot;1|2|3|4&quot;)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="1d7f8725-3cec-8eed-91c5-25f91c57f239">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="e554795c-d2e0-418a-b1f5-ffb0469e41e9" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData" />
+    </UnitTest>
+    <UnitTest name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;UnknownFlowerType&quot;,&quot;&quot;,&quot;orchid&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="1c9abec0-dd80-8ec7-9596-e66759ecd753">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="d482b7c1-e6a2-4f76-9faf-785f1cfbee99" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData" />
+    </UnitTest>
+    <UnitTest name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;PriceDecimalUnsupported&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;20.5&quot;,&quot;1|2|3|4&quot;)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="199387d1-9292-8e9e-9262-1a727d972a0f">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="081d3707-9c15-4ac4-9ecc-19baff67c84b" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData" />
+    </UnitTest>
+    <UnitTest name="SearchResults_IndependentFilterPaths_ReturnTheSameSingleMatch (null,null,null,null,&quot;20&quot;)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="14379851-bd04-8d02-924e-8bcdae3c2f5a">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="42f2eccc-7b7e-43d4-89aa-78e1d0be7a29" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_IndependentFilterPaths_ReturnTheSameSingleMatch" />
+    </UnitTest>
+    <UnitTest name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;UnknownColor&quot;,&quot;&quot;,&quot;&quot;,&quot;blue&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="1ecf8429-8285-83c9-bb1f-808ed78bf70b">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="f6a38639-b9c2-42c8-99ed-35ed6c1f5e9c" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData" />
+    </UnitTest>
+    <UnitTest name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;QueryNoMatch&quot;,&quot;missing&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="13a2ba6b-7561-8198-9074-d9bcd5bfb4ac">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="4604e4aa-69df-4ee9-9f35-e4e934564511" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData" />
+    </UnitTest>
+    <UnitTest name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;FlowerType&quot;,&quot;&quot;,&quot;rose&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;1|4&quot;)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="1e4051fe-a783-868e-9c4b-4c8674f9c332">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="64be97b8-c594-4bcc-aee8-d6c20594c6aa" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData" />
+    </UnitTest>
+    <UnitTest name="SearchResults_NoMatches_OmitsPriceStatistics (True,&quot;Not found&quot;)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="1502e199-e62c-8475-a6d8-fd7f74a9c7c5">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="0a28a0ca-e2a7-467c-bbc0-7bb470b048e3" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_NoMatches_OmitsPriceStatistics" />
+    </UnitTest>
+    <UnitTest name="SearchResults_IndependentFilterPaths_ReturnTheSameSingleMatch (null,&quot;&quot;,null,null,null)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="151fb949-fa94-8a5b-8fd4-5282b540543f">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="338baf69-3907-424c-b0e2-a8afb03cff19" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_IndependentFilterPaths_ReturnTheSameSingleMatch" />
+    </UnitTest>
+    <UnitTest name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;PriceOverflowMaximum&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;10-2147483648&quot;,&quot;1|2|3|4&quot;)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="1d53ac31-470b-85b0-a2e2-7ce256709a20">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="aa7921ce-dd80-4928-8632-cac8a87851b9" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData" />
+    </UnitTest>
+    <UnitTest name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;QueryName&quot;,&quot;Rose bouquet&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;1&quot;)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="12c03106-db99-8401-a200-c93676b869b1">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="c3b8b7de-dcea-496f-a2ad-9c063733e32e" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData" />
+    </UnitTest>
+    <UnitTest name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;PriceSinglePointRange&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;20-20&quot;,&quot;2|4&quot;)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="1c447419-c8cb-8ad1-8da2-b070510f2558">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="36b7a49f-2e83-49a3-b31b-b8cf718615d8" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData" />
+    </UnitTest>
+    <UnitTest name="SearchResults_IndependentFilterPaths_ReturnTheSameSingleMatch (null,&quot;rose&quot;,null,null,null)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="1c8f7c8f-e752-8adf-abba-f8ff68a5c3e3">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="cc413438-f58f-4c8d-b787-759d98ccec9b" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_IndependentFilterPaths_ReturnTheSameSingleMatch" />
+    </UnitTest>
+    <UnitTest name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;PriceZero&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;0&quot;,&quot;&quot;)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="141e55c0-9fb3-87a8-9b21-253d8966884a">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="2ef4b215-e609-4102-a3fc-039832956b99" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData" />
+    </UnitTest>
+    <UnitTest name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;Color&quot;,&quot;&quot;,&quot;&quot;,&quot;red&quot;,&quot;&quot;,&quot;&quot;,&quot;1|4&quot;)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="1483a425-06ae-8e44-8539-e8dc13a8d903">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="7c061600-2d15-4ebb-8bfc-3ca0d82c94b7" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData" />
+    </UnitTest>
+    <UnitTest name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;PriceInclusiveRange&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;10-20 USD&quot;,&quot;1|2|4&quot;)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="1136a512-5cae-8518-86da-a4eb647256de">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="b2d6cea6-c27f-44a6-a6a9-549346509c6f" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData" />
+    </UnitTest>
+    <UnitTest name="SearchResults_IndependentFilterPaths_ReturnTheSameSingleMatch (null,null,null,null,&quot;bad&quot;)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="1d2608ec-2146-8c63-b9c6-b054e7030304">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="0e1da1d1-e629-4899-96ad-27068311f2d0" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_IndependentFilterPaths_ReturnTheSameSingleMatch" />
+    </UnitTest>
+    <UnitTest name="SearchResults_IndependentFilterPaths_ReturnTheSameSingleMatch (null,null,null,null,&quot;10-bad&quot;)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="19dc0c93-c352-8511-af1d-555e7b35e78a">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="6bffc75c-3e56-47a1-a938-a32e659755fd" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_IndependentFilterPaths_ReturnTheSameSingleMatch" />
+    </UnitTest>
+    <UnitTest name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;QueryFlowerType&quot;,&quot;Lily&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;3&quot;)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="1337f903-c23b-80d9-b440-431023692de3">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="543cd417-3561-494d-b0e8-db9cb21e509b" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData" />
+    </UnitTest>
+    <UnitTest name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;PriceReversedRange&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;30-10&quot;,&quot;&quot;)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="10bd9707-f43e-86c4-8433-b7b5e23f0e8f">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="66e41ce8-a3a1-43cb-8554-8ea1cbf9ce84" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData" />
+    </UnitTest>
+    <UnitTest name="SearchResults_IndependentFilterPaths_ReturnTheSameSingleMatch (null,null,&quot;&quot;,null,null)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="19e839ea-b132-88d2-a477-27a62af1ba65">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="70d7705b-92f0-4b60-8894-c92cf9c449ee" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_IndependentFilterPaths_ReturnTheSameSingleMatch" />
+    </UnitTest>
+    <UnitTest name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;MultipleFlowerTypes&quot;,&quot;&quot;,&quot;rose|lily&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;1|3|4&quot;)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="14dbe80e-806a-8d5d-adc5-af5f1a3f9ed3">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="3fd6959f-00b5-4485-a607-23a902d6d8d8" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData" />
+    </UnitTest>
+    <UnitTest name="SearchResults_IndependentFilterPaths_ReturnTheSameSingleMatch (null,null,null,null,null)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="1c66620c-1e7b-8bbb-bedc-c24d5a1f9cf8">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="c043e9bf-58ee-4658-81ae-e1b5682c3c5b" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_IndependentFilterPaths_ReturnTheSameSingleMatch" />
+    </UnitTest>
+    <UnitTest name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;UnknownCategory&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;missing&quot;,&quot;&quot;,&quot;&quot;)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="18a185e8-c013-83fc-9253-a03da952a81f">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="8a8babaa-c373-4d9a-8a21-92bb34209768" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData" />
+    </UnitTest>
+    <UnitTest name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;PriceExact&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;20 USD&quot;,&quot;2|4&quot;)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="155c1636-36c8-8cc5-ae49-968d2e442dbc">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="47f9075e-646e-4abd-9f61-52a40a0897f5" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData" />
+    </UnitTest>
+    <UnitTest name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;QueryDescription&quot;,&quot;Sunny&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;2&quot;)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="1785be34-c587-8812-a2ff-89d26b42b2ef">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="1af6aa1f-861b-41e8-a5e3-a900395193f6" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData" />
+    </UnitTest>
+    <UnitTest name="SearchResults_IndependentFilterPaths_ReturnTheSameSingleMatch (null,null,null,&quot;bouquet&quot;,null)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="138bbe9a-947a-8b87-a3cc-138cacbf271d">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="1df1e3bc-05ea-4bfb-ab46-16ec76e6abcd" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_IndependentFilterPaths_ReturnTheSameSingleMatch" />
+    </UnitTest>
+    <UnitTest name="SearchResults_LegacyPriceFormats_PreserveProductSelection (&quot;+20 USD &quot;,&quot;2,4&quot;)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="132ef443-8b38-8524-a26c-628eef83b2d4">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="3c638df0-2520-459c-9415-b705794cee02" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_LegacyPriceFormats_PreserveProductSelection" />
+    </UnitTest>
+    <UnitTest name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;UppercaseColor&quot;,&quot;&quot;,&quot;&quot;,&quot;RED&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="1680a70b-7155-881c-a72e-2e14e00645a2">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="1a803ac2-f166-4336-a849-e6d204bc9d99" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData" />
+    </UnitTest>
+    <UnitTest name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;PriceInvalidExact&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;invalid&quot;,&quot;1|2|3|4&quot;)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="16c92937-a365-8249-a83d-fb34114894e5">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="86fcb99e-d07f-47e0-9aef-43849f9022d0" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData" />
+    </UnitTest>
+    <UnitTest name="SearchResults_IndependentFilterPaths_ReturnTheSameSingleMatch (null,null,&quot;red&quot;,null,null)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="10c4e048-9e9a-8850-bb98-f45faf1be220">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="1546c60a-14ed-4721-bd2a-e051fd7ed417" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_IndependentFilterPaths_ReturnTheSameSingleMatch" />
+    </UnitTest>
+    <UnitTest name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;MultipleColors&quot;,&quot;&quot;,&quot;&quot;,&quot;red|white&quot;,&quot;&quot;,&quot;&quot;,&quot;1|3|4&quot;)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="1bb569d3-c0a0-8143-bc16-79ba12ff7ad6">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="8bca65e1-08fd-4192-832f-7d89da4776c1" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData" />
+    </UnitTest>
+    <UnitTest name="SearchResults_LegacyPriceFormats_PreserveProductSelection (&quot;10-2USD0 USD&quot;,&quot;1,2,4&quot;)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="11f98fc2-83af-8971-b051-316d13b5afad">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="80d57260-612f-4c73-9ab8-46230ca7901d" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_LegacyPriceFormats_PreserveProductSelection" />
+    </UnitTest>
+    <UnitTest name="SearchResults_NullFilters_ReturnsAllProducts" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="103f596e-bf20-8449-8aa9-f50f31e3fff4">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="e1e18c0c-591f-403d-a171-faeaad96c140" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_NullFilters_ReturnsAllProducts" />
+    </UnitTest>
+    <UnitTest name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData (&quot;PriceInvalidMinimum&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;bad-20&quot;,&quot;1|2|3|4&quot;)" storage="/home/haris/documents/vvs/grupa3-tim3/implementacija/cvjecara_latica/cvjecara_latica.tests/bin/release/net8.0/cvjecara_latica.tests.dll" id="1cb5131c-e5d1-8fc3-bfc1-d5d5183a8fdd">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Haris" />
+      </TestCategory>
+      <Execution id="067079a9-032c-443a-8ca3-3936b4f94058" />
+      <TestMethod codeBase="/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Cvjecara_Latica.Tests.HarisTest.HomeControllerTests" name="SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="18a185e8-c013-83fc-9253-a03da952a81f" executionId="8a8babaa-c373-4d9a-8a21-92bb34209768" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1d7f8725-3cec-8eed-91c5-25f91c57f239" executionId="e554795c-d2e0-418a-b1f5-ffb0469e41e9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1458c85d-3ab5-8d63-8bc2-15d901497afa" executionId="1cf57ebc-b4e7-4597-a0cc-a5acb1c30701" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="12c03106-db99-8401-a200-c93676b869b1" executionId="c3b8b7de-dcea-496f-a2ad-9c063733e32e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1d53ac31-470b-85b0-a2e2-7ce256709a20" executionId="aa7921ce-dd80-4928-8632-cac8a87851b9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1cb5131c-e5d1-8fc3-bfc1-d5d5183a8fdd" executionId="067079a9-032c-443a-8ca3-3936b4f94058" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="147b12c8-0d45-8f28-b852-6a6339f6d5aa" executionId="75b89fc3-1e50-4e2a-8761-f118dd2178ee" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="15e2224c-49d8-813d-b22d-cf72f853ddab" executionId="a33321b1-24bf-4d7f-9df1-bf14b5c10578" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1232659d-6a7b-89b1-8bbf-f6c628be2993" executionId="d5f4c3be-381b-4709-a0fa-36597ebd0693" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1502e199-e62c-8475-a6d8-fd7f74a9c7c5" executionId="0a28a0ca-e2a7-467c-bbc0-7bb470b048e3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="16b9f34a-e824-8623-aee3-37a803a87a10" executionId="efeba566-8405-4e15-9d3a-e64dda890016" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="14df82d3-155e-839b-b8ea-335a311f4f06" executionId="a8444512-63b6-47ce-865c-f0daf8083524" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="19dc0c93-c352-8511-af1d-555e7b35e78a" executionId="6bffc75c-3e56-47a1-a938-a32e659755fd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="13a2ba6b-7561-8198-9074-d9bcd5bfb4ac" executionId="4604e4aa-69df-4ee9-9f35-e4e934564511" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="10c4e048-9e9a-8850-bb98-f45faf1be220" executionId="1546c60a-14ed-4721-bd2a-e051fd7ed417" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1db35b5c-e1a2-884e-95a8-72a618938c60" executionId="075f3ec7-2c37-4984-b953-747e6c9dc655" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1136a512-5cae-8518-86da-a4eb647256de" executionId="b2d6cea6-c27f-44a6-a6a9-549346509c6f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="155c1636-36c8-8cc5-ae49-968d2e442dbc" executionId="47f9075e-646e-4abd-9f61-52a40a0897f5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1c66620c-1e7b-8bbb-bedc-c24d5a1f9cf8" executionId="c043e9bf-58ee-4658-81ae-e1b5682c3c5b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="182b43ba-b642-8793-a91b-dd1e190b2328" executionId="5e643ece-45ff-4bc8-87df-d75c2c6ee9d7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="18166997-eedd-8175-bd07-84d964d7796d" executionId="9f06f46d-a8ce-4bdf-853b-6203d284879e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="199387d1-9292-8e9e-9262-1a727d972a0f" executionId="081d3707-9c15-4ac4-9ecc-19baff67c84b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1082dea4-7c18-84bb-b44b-6ba98650c2b8" executionId="f3efc63c-d0bf-4723-9fc7-7c366fc203e2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1918932e-f186-8f76-b158-53aa291240f5" executionId="8171b998-3405-404a-9298-5272662eb7f9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1d2608ec-2146-8c63-b9c6-b054e7030304" executionId="0e1da1d1-e629-4899-96ad-27068311f2d0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1c447419-c8cb-8ad1-8da2-b070510f2558" executionId="36b7a49f-2e83-49a3-b31b-b8cf718615d8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="19fe8bea-d60b-8487-8869-201b5f76c6e5" executionId="4d42527d-3e48-4d71-8cb0-a7db577c3aab" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1785be34-c587-8812-a2ff-89d26b42b2ef" executionId="1af6aa1f-861b-41e8-a5e3-a900395193f6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="174e2cde-03e1-87a3-9a95-abe609e66c3f" executionId="e9d2d579-06a6-465e-8d35-bf0335dc0f6c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1ecf8429-8285-83c9-bb1f-808ed78bf70b" executionId="f6a38639-b9c2-42c8-99ed-35ed6c1f5e9c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="11526dd1-3984-89a9-9f77-1ea1b4971ba4" executionId="2f146af9-5acf-4b58-9c43-50eee33102fb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1c8f7c8f-e752-8adf-abba-f8ff68a5c3e3" executionId="cc413438-f58f-4c8d-b787-759d98ccec9b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="141e55c0-9fb3-87a8-9b21-253d8966884a" executionId="2ef4b215-e609-4102-a3fc-039832956b99" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1cbc1f50-002a-826c-95ae-14817951b026" executionId="b715d545-0f11-4111-a221-572b93a6dc21" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1af336af-3a4c-8594-839b-f4d5d7622493" executionId="c388f78b-2c9f-41a0-b6ea-13ad30c7c9b9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1483a425-06ae-8e44-8539-e8dc13a8d903" executionId="7c061600-2d15-4ebb-8bfc-3ca0d82c94b7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1ced44be-4f5b-80c2-befa-34d1676f0d5e" executionId="22db0362-3803-4a1b-994e-3a735fc156b3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1680a70b-7155-881c-a72e-2e14e00645a2" executionId="1a803ac2-f166-4336-a849-e6d204bc9d99" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1b689f1c-a570-8304-80a8-285774ae4d20" executionId="2d66338f-57fa-4cc8-b29f-9d32abdadc4d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="152e3647-f319-8efe-979b-39c3d3ed7b86" executionId="a3cff3f5-80b6-44f3-9dd3-74e9dc5d3e2b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="120a9a03-b135-8be7-aadf-59cdbefcac1a" executionId="88fc0815-998f-4361-a7e0-ca4973f848a8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="13fb1bef-cc82-8795-8fc4-d1d59c5e6e35" executionId="3e6b0769-d0f2-4bc5-8445-45773027e054" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="175e8823-00cf-85c8-9fd6-6a638ce28a82" executionId="643bce7b-f1df-469f-8ee0-f773cfb82a70" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="151fb949-fa94-8a5b-8fd4-5282b540543f" executionId="338baf69-3907-424c-b0e2-a8afb03cff19" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="14379851-bd04-8d02-924e-8bcdae3c2f5a" executionId="42f2eccc-7b7e-43d4-89aa-78e1d0be7a29" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="138bbe9a-947a-8b87-a3cc-138cacbf271d" executionId="1df1e3bc-05ea-4bfb-ab46-16ec76e6abcd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="11f98fc2-83af-8971-b051-316d13b5afad" executionId="80d57260-612f-4c73-9ab8-46230ca7901d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1bb569d3-c0a0-8143-bc16-79ba12ff7ad6" executionId="8bca65e1-08fd-4192-832f-7d89da4776c1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="11fb382f-1e40-8680-b128-b58b3337a3c7" executionId="6d2dbd99-ffd1-48b1-8d3d-77395c05c32e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="105f5196-3e01-8b3d-a476-90f51723a091" executionId="6e32fcb9-6244-4f28-b2c0-2aa32b77dcab" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="103f596e-bf20-8449-8aa9-f50f31e3fff4" executionId="e1e18c0c-591f-403d-a171-faeaad96c140" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="10bd9707-f43e-86c4-8433-b7b5e23f0e8f" executionId="66e41ce8-a3a1-43cb-8554-8ea1cbf9ce84" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1337f903-c23b-80d9-b440-431023692de3" executionId="543cd417-3561-494d-b0e8-db9cb21e509b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1a828e91-45c1-8fc3-a7a9-44cb3f2c0c79" executionId="fb3b0e6a-e666-479f-8fc6-3d963b86ddde" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1c9abec0-dd80-8ec7-9596-e66759ecd753" executionId="d482b7c1-e6a2-4f76-9faf-785f1cfbee99" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="132ef443-8b38-8524-a26c-628eef83b2d4" executionId="3c638df0-2520-459c-9415-b705794cee02" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="15609818-228e-8296-8cf1-397a1663c298" executionId="9b9aee2f-4297-4981-ae5f-8a146c7b20af" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="16c92937-a365-8249-a83d-fb34114894e5" executionId="86fcb99e-d07f-47e0-9aef-43849f9022d0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1c3e7219-8de3-8bc8-8c5c-caba3351def2" executionId="cff83284-e5a5-45d7-b0c3-2e4605c3d500" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="125b28a7-df44-83ac-ab44-9874e5515ca0" executionId="f38c1d20-ab35-461e-84be-7f1289ddbf3d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1e4051fe-a783-868e-9c4b-4c8674f9c332" executionId="64be97b8-c594-4bcc-aee8-d6c20594c6aa" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="14dbe80e-806a-8d5d-adc5-af5f1a3f9ed3" executionId="3fd6959f-00b5-4485-a607-23a902d6d8d8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="19e839ea-b132-88d2-a477-27a62af1ba65" executionId="70d7705b-92f0-4b60-8894-c92cf9c449ee" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="63" executed="63" passed="63" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v4.0.1+0f7d528729 (64-bit .NET 8.0.34)
+[xUnit.net 00:00:00.06]   Discovering: Cvjecara_Latica.Tests
+[xUnit.net 00:00:00.08]   Discovered:  Cvjecara_Latica.Tests
+Test Parallelization enabled for /home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll (Workers: 16, Scope: MethodLevel)
+</StdOut>
+    </Output>
+    <CollectorDataEntries>
+      <Collector agentName="harisarch" uri="datacollector://microsoft/CoverletCodeCoverage/1.0" collectorDisplayName="XPlat code coverage">
+        <UriAttachments>
+          <UriAttachment>
+            <A href="harisarch/coverage.cobertura.xml"></A>
+          </UriAttachment>
+        </UriAttachments>
+      </Collector>
+    </CollectorDataEntries>
+  </ResultSummary>
+</TestRun>
