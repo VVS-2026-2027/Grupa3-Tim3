@@ -3,6 +3,7 @@ using Cvjecara_Latica.Models;
 using Cvjecara_Latica.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using System.Diagnostics;
 
 namespace Cvjecara_Latica.Controllers
@@ -308,7 +309,12 @@ namespace Cvjecara_Latica.Controllers
         [HttpGet]
         public IActionResult SearchResults(string query, List<string> flowerTypes, List<string> colors, string category, string price)
         {
-            var products = _context.Products.AsQueryable();
+            return SearchResults1(query, flowerTypes, colors, category, price);
+        }
+
+        private IActionResult SearchResults1(string query, List<string> flowerTypes, List<string> colors, string category, string price)
+        {
+            var products = _context.Products.AsNoTracking();
 
             if (!string.IsNullOrWhiteSpace(query))
             {
