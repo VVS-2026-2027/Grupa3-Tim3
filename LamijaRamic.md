@@ -30,9 +30,9 @@ Originalna metoda `SubmitOrder` nije sadržavala nijednu petlju, jer se ukupna c
 ### 1.2. Kontrolni graf i IDE Code Metrics
 
 * **Rukom nacrtan kontrolni graf (CFG):**
-  ![Kontrolni graf (CFG)](dodatak_izvjestaju/lamija_ramic/KontrolniGraf.png)
+  ![Kontrolni graf (CFG)](dodatak_izvjestaju/Lamija/KontrolniGraf.png)
 * **Screenshot IDE Code Metrics alata:**
-  ![Code Metrics](dodatak_izvjestaju/lamija_ramic/CodeMetrics0.png)
+  ![Code Metrics](dodatak_izvjestaju/Lamija/CodeMetrics0.png)
 
 **Proračun:**
 
@@ -120,13 +120,13 @@ Validan datum u testovima je danas + 3 dana u 10:00, a korisnik je `korisnik-1`.
 
 **Screenshot Test Runner-a i Code Coverage alata:** (Code Coverage: coverlet + ReportGenerator)
 
-![Testovi](dodatak_izvjestaju/lamija_ramic/Testovi.png)
+![Testovi](dodatak_izvjestaju/Lamija/Testovi.png)
 
-![Pokrivenost klase](dodatak_izvjestaju/lamija_ramic/CodeCoverageKlasa.png)
+![Pokrivenost klase](dodatak_izvjestaju/Lamija/CodeCoverageKlasa.png)
 
-![Pokrivenost metode 1/3](dodatak_izvjestaju/lamija_ramic/CodeCoverage.png)
-![Pokrivenost metode 2/3](dodatak_izvjestaju/lamija_ramic/CodeCoverage2.png)
-![Pokrivenost metode 3/3](dodatak_izvjestaju/lamija_ramic/CodeCoverage3.png)
+![Pokrivenost metode 1/3](dodatak_izvjestaju/Lamija/CodeCoverage.png)
+![Pokrivenost metode 2/3](dodatak_izvjestaju/Lamija/CodeCoverage2.png)
+![Pokrivenost metode 3/3](dodatak_izvjestaju/Lamija/CodeCoverage3.png)
 
 Za metodu `SubmitOrder` postignuto je 100% pokrivenosti grana i 98.5% pokrivenosti linija; jedina nepokrivena linija (251) je neizvodljiva grana P3.
 
@@ -136,7 +136,7 @@ Za metodu `SubmitOrder` postignuto je 100% pokrivenosti grana i 98.5% pokrivenos
 
 **Alat korišten za mjerenje:** `BenchmarkDotNet 0.14.0 (MemoryDiagnoser, Release build, .NET 8, Apple M3), InMemory baza sa 100 i 1000 stavki u korpi, validan datum, bez promo koda`
 
-Verzije metode se nalaze u `CartsController_SubmitOrder1.cs`, `CartsController_SubmitOrder2.cs` i `CartsController_SubmitOrder3.cs`, a benchmark u projektu `Cvjecara_Latica.Benchmark`. Svih 11 regresijskih scenarija iz `SubmitOrderVarijanteTests.cs` prolazi nad svakom verzijom, pa tuning nije promijenio ponašanje metode. Kompletni rezultati su u [BenchmarkRezultati.md](dodatak_izvjestaju/lamija_ramic/BenchmarkRezultati.md).
+Verzije metode se nalaze u `CartsController_SubmitOrder1.cs`, `CartsController_SubmitOrder2.cs` i `CartsController_SubmitOrder3.cs`, a benchmark u projektu `Cvjecara_Latica.Benchmark`. Svih 11 regresijskih scenarija iz `SubmitOrderVarijanteTests.cs` prolazi nad svakom verzijom, pa tuning nije promijenio ponašanje metode. Kompletni rezultati su u [BenchmarkRezultati.md](dodatak_izvjestaju/Lamija/BenchmarkRezultati.md).
 
 ### 3.1. Pregled primijenjenih tehnika i rezultata mjerenja
 
@@ -149,7 +149,7 @@ Vrijednosti su za korpu sa 1000 stavki (u zagradi: 100 stavki).
 | **2. Tuning specifičan za .NET (EF Core)** | `97f94ba` | `Umjesto Include cijelog entiteta koristi se AsNoTracking i projekcija samo cijene i količine, a provjera postojanja proizvoda je prebačena u upit (SubmitOrder2).` | `625.32 (70.18)` | `1492.44 (160.13)` | `[upisati]` | `[upisati]` |
 | **3. Tuning logičkih izraza – uređivanje testova i eliminacija ponovljenog podizraza** | `4a8a2a9` | `Testovi su uređeni po cijeni (jeftina poređenja sata prije poziva DateTime.Today), a ponovljeni podizraz originalTotal - total se računa samo jednom (SubmitOrder3).` | `626.28 (72.58)` | `1492.44 (160.13)` | `[upisati]` | `[upisati]` |
 
-![Benchmark](dodatak_izvjestaju/lamija_ramic/Benchmark.png)
+![Benchmark](dodatak_izvjestaju/Lamija/Benchmark.png)
 
 ### 3.2. Diskusija (Performanse vs. Kvalitet koda)
 
@@ -186,7 +186,7 @@ Refaktorisana verzija je `SubmitOrder4` u `CartsController_SubmitOrder4.cs`, nas
 | **Indeks održavanja (MI)** | `[upisati]` | `[upisati]` | `[upisati]` |
 
 **Screenshot finalnog stanja Code Metrics alata:**
-![Metrike nakon refaktoringa](dodatak_izvjestaju/lamija_ramic/CodeMetricsFinalno.png)
+![Metrike nakon refaktoringa](dodatak_izvjestaju/Lamija/CodeMetricsFinalno.png)
 
 ### 4.3. Zaključak o refaktoringu
 
