@@ -11,7 +11,7 @@ using System.Security.Claims;
 namespace Cvjecara_Latica.Controllers
 {
     [Authorize]
-    public class CartsController : Controller
+    public partial class CartsController : Controller
     {
         private readonly ApplicationDbContext _context;
         private readonly IEmailService _emailService;
