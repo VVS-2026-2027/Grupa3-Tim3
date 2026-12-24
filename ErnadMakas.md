@@ -33,10 +33,7 @@ Originalna metoda nije sadržavala algoritam preračunavanja, koji zadatak traž
   ![KontrolniGraf (CFG)](dodatak_izvjestaju/Ernad/Ernad_KontrolniGraf0.PNG)
 * **Screenshot IDE Code Metrics alata:**
   ![Code Metrics](dodatak_izvjestaju/Ernad/Ernad_CodeMetrics.PNG)
-=======
-![KontrolniGraf (CFG)](dodatak_izvjestaju/Ernad/Ernad_KontrolniGraf0.PNG)
-![Code Metrics](dodatak_izvjestaju/Ernad/Ernad_CodeMetrics.PNG)
->>>>>>> 893f7181f93b57802d1d4d39190551253398ef00
+
 
 **Proračun:**
 
