@@ -164,4 +164,4 @@ Refaktorisana verzija je `ExecuteAsync4`, nastala iz `ExecuteAsync3`.
 
 ### 4.3. Zaključak o refaktoringu
 
-**Kratka analiza (maksimalno 3 rečenice):** `Glavnoj metodi je V(G) pao sa 9 na 2, MI porastao sa 45 na 79, a Class Coupling pao sa 23 na 3, jer je logika razdvojena u male metode sa jasnim nazivima. Izdvojene metode imaju V(G) najviše 4 i MI najmanje 61, pa se grananja nisu izgubila nego su raspoređena po odgovornostima. Performanse su ostale na nivou faze 3 (1723.0 μs i 2344.85 KB za 1000 narudžbi).`
+**Kratka analiza (maksimalno 3 rečenice):** `Glavnoj metodi je V(G) pao sa 9 na 2, MI porastao sa 45 na 79, a Class Coupling pao sa 23 na 3, jer je logika razdvojena u male metode sa jasnim nazivima. Izdvojene metode imaju V(G) najviše 4 i MI najmanje 61, pa se grananja nisu izgubila nego su raspoređena po odgovornostima. Performanse su ostale na nivou faze 3 (1723.0 μs i 2344.85 KB za 1000 narudžbi) i regresijski testovi prolaze nad sve četiri verzije`
