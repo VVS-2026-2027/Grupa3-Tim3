@@ -25,8 +25,8 @@ Originalna metoda nije sadržavala algoritam preračunavanja, koji zadatak traž
 | **Dubina nasljeđivanja / Coupling** | - | `[broj]` | - |
 
 ### 1.2. Kontrolni graf i IDE Code Metrics
- ![KontrolniGraf (CFG)](dodatak_izvjestaju/Ernad/Ernad_KontrolniGraf0.png)
-![Code Metrics](dodatak_izvjestaju/Ernad/Ernad_CodeMetrics.png)
+![KontrolniGraf (CFG)](dodatak_izvjestaju/Ernad/Ernad_KontrolniGraf0.PNG)
+![Code Metrics](dodatak_izvjestaju/Ernad/Ernad_CodeMetrics.PNG)
 
 n = 17, e = 24, V(G) = e − n + 2 = 9 (8 čvorova odluke + 1).
 
