@@ -21,7 +21,7 @@ Originalna metoda nije sadržavala algoritam preračunavanja, koji zadatak traž
 
 | Metrika | Ručni proračun | Rezultat IDE alata (Code Metrics) | Napomena / Razlika |
 | :--- | :---: | :---: | :--- |
-| **Ciklomatska kompleksnost ($V(G)$)** | `9` | `10` | `Razlika +1: Roslyn broji dodatnu granu/uslov (npr. && u user != null && !user.LockoutEnabled ili lambde upita), dok pojednostavljeni CFG ne crta te interne čvorove.` |
+| **Ciklomatska kompleksnost ($V(G)$)** | `9` | `10` | `Roslyn broji dva operatora && u lambdama upita (+2), a ne broji granu izuzetka koja je nacrtana u CFG-u (−1).` |
 | **Broj linija koda (LOC)** | - | `66 (Source) / 31 (Executable)` | - |
 | **Indeks održavanja (MI)** | - | `45` | - |
 | **Dubina nasljeđivanja / Coupling** | - | `2 / 26` | `Depth of Inheritance je na nivou klase UnclaimedOrderChecker (2), a Class Coupling za ExecuteAsync je 26.` |
@@ -45,7 +45,7 @@ Originalna metoda nije sadržavala algoritam preračunavanja, koji zadatak traž
 | P1 | 1→17 | token otkazan prije početka |
 | P2 | 1→2→3→9→10→14→16→1→17 | nema narudžbi |
 | P3 | 1→2→15→16→1→17 | izuzetak |
-| P4 | 1→2→3→4→3→9→10→14→16→1→17 | narudžba bez osobe (provjeriti izvodljivost) |
+| P4 | 1→2→3→4→3→9→10→14→16→1→17 | narudžba bez osobe (neizvodljiva) |
 | P5 | 1→2→3→4→5→6→8→3→9→10→14→16→1→17 | naknada ispod 50% |
 | P6 | 1→2→3→4→5→6→7→8→3→9→10→14→16→1→17 | naknada ograničena |
 | P7 | 1→2→3→9→10→11→10→14→16→1→17 | korisnik ne postoji |
@@ -62,14 +62,14 @@ Putanje su bazni skup; stvarni testovi prolaze i kroz prvu petlju prije druge.
 
 ## 2. White-box testiranje
 
-**Git commit hash sa implementiranim testovima:** 94cfda8
+**Git commit hash sa implementiranim testovima:** `94cfda8`
 
 ### 2.1. Primijenjene tehnike i pokrivenost (Code Coverage)
 
 | Tehnika testiranja | Primjenjiva? (Da/Ne) | Obrazloženje | Naziv unit test metoda u kodu |
 | :--- | :---: | :--- | :---: |
 | **Statement coverage** | `Da` | `Izvršene su sve izvodljive naredbe unutar petlje, obračuna naknade i deaktivacije.` | `TC02`–`TC10` |
-| **Branch (Decision) coverage** | `Da` | `Pokrivene su obje grane svake odluke (uključujući otkazivanje tokena i catch blok).` | `TC01`–`TC10` |
+| **Branch (Decision) coverage** | `Da` | `Pokrivene su obje grane svih izvodljivih odluka (uključujući otkazivanje tokena i catch blok); ishod person == null je neizvodljiv jer Include ne vraća narudžbu bez povezane osobe.` | `TC01`–`TC10` |
 | **Condition coverage** | `Da` | `Testirani su pojedinačni uslovi u user != null && !user.LockoutEnabled.` | `TC08`–`TC10` |
 | **MCDC coverage** | `Da` | `Primijenjeno na uslov user != null && !user.LockoutEnabled (N + 1 = 3 testa).` | `TC08`, `TC09`, `TC10` |
 | **Loop coverage** | `Da` | `Pokriveni su 0, 1 i više prolaza za while petlju i foreach petlje nad narudžbama/korisnicima.` | `TC01`, `TC02`, `TC04`, `TC07`, `TC11` |
@@ -113,51 +113,55 @@ Napomena: Identity novim korisnicima obično postavlja LockoutEnabled = true, pa
 
 ## 3. Code Tuning (Optimizacija performansi)
 
-**Alat korišten za mjerenje:** `BenchmarkDotNet 0.14.0 (MemoryDiagnoser, Release build, .NET 8, [računar]), InMemory baza, 100 i 1000 narudžbi, korisnici već zaključani (mjeri se put čitanja)`
+**Alat korišten za mjerenje:** `BenchmarkDotNet 0.14.0 (MemoryDiagnoser, Release build, .NET 8, Intel Core i3-10100F, Windows 10), InMemory baza, 100 i 1000 narudžbi, korisnici već zaključani (mjeri se put čitanja)`
 
 ### 3.1. Pregled primijenjenih tehnika i rezultata mjerenja
 
+Verzije metode su `ExecuteAsync1`, `ExecuteAsync2` i `ExecuteAsync3`, a svaka naredna sadrži i prethodne izmjene. Vrijednosti su za 1000 narudžbi (u zagradi: 100 narudžbi).
+
 | Faza / Tehnika tuninga | Git Commit Hash | Opis izmjene (1 rečenica) | Vrijeme izvršavanja ($\mu s$) | Alocirana memorija (KB) | McCabe ($V(G)$) | Indeks održavanja (MI) |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: |
-| **0. Baseline (prije tuninga)** | `[hash]` | `Početno stanje metode ExecuteAsync.` | `[upisati]` | `[upisati]` | `10` | `45` |
-| **1. EF Core upit** | `[hash]` | `AsNoTracking i projekcija potrebnih kolona za smanjenje alokacija.` | `[upisati]` | `[upisati]` | `[upisati]` | `[upisati]` |
-| **2. Tuning petlje** | `[hash]` | `N+1 upit i uslov iz petlje zamijenjeni jednim upitom.` | `[upisati]` | `[upisati]` | `[upisati]` | `[upisati]` |
-| **3. Invarijante i akumulator** | `[hash]` | `Vrijeme se čita jednom, a zbir naknade ide u lokalnu varijablu.` | `[upisati]` | `[upisati]` | `[upisati]` | `[upisati]` |
+| **0. Baseline (prije tuninga)** | `46af67d` | `Početno stanje metode ExecuteAsync.` | `13514.4 (1201.2)` | `7392.90 (792.75)` | `10` | `45` |
+| **1. EF Core upit** | `cc075e6` | `AsNoTracking i projekcija potrebnih kolona za smanjenje alokacija.` | `150810.5 (5728.5)` | `248422.15 (3804.39)` | `10` | `45` |
+| **2. Tuning petlje** | `f5797a1` | `N+1 upit i uslov iz petlje zamijenjeni jednim upitom.` | `1897.5 (342.7)` | `2345.02 (290.64)` | `9` | `46` |
+| **3. Invarijante i akumulator** | `d01da80` | `Vrijeme se čita jednom, a zbir naknade ide u lokalnu varijablu.` | `1774.1 (326.7)` | `2344.57 (290.23)` | `9` | `45` |
 
-![Benchmark](dodatak_izvjestaju/Ernad/Benchmark.png)
+![Benchmark](dodatak_izvjestaju/Ernad/Benchmark.PNG)
 
 ### 3.2. Diskusija (Performanse vs. Kvalitet koda)
 
-**Git commit hash sa implementiranim promjenama:** `[hash]`
+**Git commit hash sa implementiranim promjenama:** `d01da80`
 
-**Kratka analiza (maksimalno 4 rečenice):** `[Popuniti nakon pokretanja BenchmarkDotNet-a i Code Metrics-a nad verzijama ExecuteAsync1/2/3: uporediti vrijeme, memoriju, V(G) i MI u odnosu na baseline.]`
+**Kratka analiza (maksimalno 4 rečenice):** `Prva tehnika je sama pogoršala metodu (oko 11 puta sporije i 33.6 puta više memorije za 1000 narudžbi), jer se uz AsNoTracking korisnici više ne prate, pa FindAsync za svakog izvršava poseban upit (N+1). Druga tehnika to zamjenjuje jednim upitom i daje oko 7 puta kraće vrijeme i 68% manje memorije od baseline-a, a treća vrijeme smanjuje za još 6.5% (1897.5 → 1774.1 μs) uz gotovo istu memoriju. V(G) je pao sa 10 na 9 jer je iz petlje uklonjen složeni uslov, dok je MI ostao praktično isti (45 → 46 → 45) jer je metoda i dalje jedna cjelina. Korisnici su u mjerenju već zaključani, pa put deaktivacije nije mjeren i dio dobitka dolazi od toga što ih upit iz verzije 2 uopće ne učitava.`
 
 ---
 
 ## 4. Refaktoring
 
-**Finalni Git commit hash (nakon refaktoringa):** `[hash]`
+**Finalni Git commit hash (nakon refaktoringa):** `46595bc`
 
 ### 4.1. Pregled refaktoring koraka po checklisti
 
+Refaktorisana verzija je `ExecuteAsync4`, nastala iz `ExecuteAsync3`.
+
 | Redni br. | Naziv refaktoring tehnike | Stavka iz checkliste (Predavanje 8-1) | Kratki opis promjene u kodu |
 | :---: | :--- | :--- | :--- |
-| **1.** | Extract Method | Routine Level: Extract a routine | Izdvajanje u `ProvjeriSigurnoAsync`, `ProvjeriNarudzbeAsync`, `PosaljiPodsjetnikeAsync`, `DeaktivirajKorisnikeAsync` i `IzracunajNaknadu`. |
-| **2.** | Replace Magic Number | Data Level: named constant | Uvođenje konstanti `StopaPoDanu`, `MaksimalnaStopa` i `DanaDoDeaktivacije`. |
-| **3.** | Substitute Algorithm | Routine Level: simpler algorithm | Ograničenje stope zamijenjeno sa `Math.Min`. |
-| **4.** | Rename | Data Level: rename a variable | Preimenovanje `_context` → `context` i `users` → `korisnici`. |
+| **1.** | Extract Method | Routine Level, stavka 1: *Extract a routine* (slajd 24) | Izdvajanje u `ProvjeriSigurnoAsync`, `ProvjeriNarudzbeAsync`, `PosaljiPodsjetnikeAsync`, `DeaktivirajKorisnikeAsync` i `IzracunajNaknadu`. |
+| **2.** | Replace Magic Number | Data Level, stavka 1: *Replace a magic number with a named constant* (slajd 18) | Uvođenje konstanti `StopaPoDanu`, `MaksimalnaStopa` i `DanaDoDeaktivacije`. |
+| **3.** | Substitute Algorithm | Routine Level, stavka 4: *Substitute a simple algorithm for a complex algorithm* (slajd 24) | Ograničenje stope zamijenjeno sa `Math.Min`. |
+| **4.** | Rename | Data Level: *Rename a variable* | Preimenovanje `_context` → `context` i `users` → `korisnici`. |
 
 ### 4.2. Poređenje metrika (Poslije tuninga vs. Poslije refaktoringa)
 
 | Metrika (Code Metrics) | Poslije Code Tuninga (Faza 3) | Poslije Refaktoringa (Faza 4) | Promjena ($\Delta$) |
 | :--- | :---: | :---: | :---: |
-| **Ciklomatska kompleksnost ($V(G)$)** | `[upisati]` | `[upisati]` | `[upisati]` |
-| **Broj linija koda (LOC executable)** | `[upisati]` | `[upisati]` | `[upisati]` |
-| **Indeks održavanja (MI)** | `[upisati]` | `[upisati]` | `[upisati]` |
+| **Ciklomatska kompleksnost ($V(G)$)** | `9` | `2` | `-7` |
+| **Broj linija koda (LOC executable)** | `31` | `3` | `-28` |
+| **Indeks održavanja (MI)** | `45` | `79` | `+34` |
 
 **Screenshot finalnog stanja Code Metrics alata:**
-![Metrike nakon refaktoringa](dodatak_izvjestaju/Ernad/CodeMetricsFinalno.png)
+![Metrike nakon refaktoringa](dodatak_izvjestaju/Ernad/CodeMetricsFinalno.PNG)
 
 ### 4.3. Zaključak o refaktoringu
 
-**Kratka analiza (maksimalno 3 rečenice):** `[Popuniti nakon finalnog Code Metrics mjerenja: navesti promjenu V(G) glavne metode, MI i potvrdu da svi testovi i dalje prolaze.]`
+**Kratka analiza (maksimalno 3 rečenice):** `Glavnoj metodi je V(G) pao sa 9 na 2, MI porastao sa 45 na 79, a Class Coupling pao sa 23 na 3, jer je logika razdvojena u male metode sa jasnim nazivima. Izdvojene metode imaju V(G) najviše 4 i MI najmanje 61, pa se grananja nisu izgubila nego su raspoređena po odgovornostima. Performanse su ostale na nivou faze 3 (1723.0 μs i 2344.85 KB za 1000 narudžbi).`
