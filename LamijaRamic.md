@@ -22,17 +22,17 @@ Originalna metoda `SubmitOrder` nije sadržavala nijednu petlju, jer se ukupna c
 
 | Metrika | Ručni proračun | Rezultat IDE alata (Code Metrics) | Napomena / Razlika |
 | :--- | :---: | :---: | :--- |
-| **Ciklomatska kompleksnost ($V(G)$)** | `12` | `[upisati]` | `Alat (Roslyn) pored čvorova kontrolnog grafa broji i operatore ?. (userId), ?? (ProductQuantity ?? 1) i dva && unutar lambde u FirstOrDefault, koji nisu nacrtani kao čvorovi grafa. [provjeriti da razlika odgovara broju iz alata]` |
-| **Broj linija koda (LOC)** | - | `[upisati]` | - |
-| **Indeks održavanja (MI)** | - | `[upisati]` | - |
-| **Dubina nasljeđivanja / Coupling** | - | `[upisati]` | - |
+| **Ciklomatska kompleksnost ($V(G)$)** | `12` | `16` | `Razlika +4: alat (Roslyn) broji i operator ?. kod userId (+1), operator ?? kod ProductQuantity ?? 1 (+1) i dva && unutar lambde u FirstOrDefault (+2), koji nisu zasebni čvorovi kontrolnog grafa.` |
+| **Broj linija koda (LOC)** | - | `92 (Source) / 42 (Executable)` | - |
+| **Indeks održavanja (MI)** | - | `40` | - |
+| **Dubina nasljeđivanja / Coupling** | - | `3 / 26` | - |
 
 ### 1.2. Kontrolni graf i IDE Code Metrics
 
 * **Rukom nacrtan kontrolni graf (CFG):**
   ![Kontrolni graf (CFG)](dodatak_izvjestaju/Lamija/KontrolniGraf.png)
 * **Screenshot IDE Code Metrics alata:**
-  ![Code Metrics](dodatak_izvjestaju/Lamija/CodeMetrics0.png)
+  ![Code Metrics](dodatak_izvjestaju/Lamija/CodeMetrics.png)
 
 **Proračun:**
 
@@ -64,7 +64,7 @@ Zbog petlje broj putanja nije konačan, pa se koristi **bazni skup od 12 linearn
 
 ### 1.3. Diskusija kvaliteta koda
 
-**Kratka analiza (maksimalno 3 rečenice):** `V(G) = 12 prelazi preporučenu granicu od 10, pa je za pokrivanje baznih putanja potrebno najmanje 12 testova, a metoda je teža za razumijevanje i održavanje. Metoda miješa više odgovornosti: računanje cijene korpe, validaciju datuma isporuke, primjenu promo koda i pripremu podataka za prikaz. Testabilnost otežava direktna zavisnost od DbContext-a, DateTime.Today, korisničkog konteksta i TempData-e.`
+**Kratka analiza (maksimalno 3 rečenice):** `V(G) = 12 (16 prema alatu) prelazi preporučenu granicu od 10, a MI = 40 je među najnižim u CartsController-u (prosjek klase je 55), pa je za pokrivanje baznih putanja potrebno najmanje 12 testova, a metoda je teža za razumijevanje i održavanje. Metoda miješa više odgovornosti: računanje cijene korpe, validaciju datuma isporuke, primjenu promo koda i pripremu podataka za prikaz. Testabilnost otežava direktna zavisnost od DbContext-a, DateTime.Today, korisničkog konteksta i TempData-e.`
 
 ---
 
@@ -144,18 +144,17 @@ Vrijednosti su za korpu sa 1000 stavki (u zagradi: 100 stavki).
 
 | Faza / Tehnika tuninga | Git Commit Hash | Opis izmjene (1 rečenica) | Vrijeme izvršavanja ($\mu s$) | Alocirana memorija (KB) | McCabe ($V(G)$) | Indeks održavanja (MI) |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: |
-| **0. Baseline (prije tuninga)** | `08351d1` | `Početno stanje metode SubmitOrder` | `664.11 (70.54)` | `1656.55 (174.35)` | `[upisati]` | `[upisati]` |
-| **1. Tuning petlji – minimiziranje rada unutar petlje** | `27d8c42` | `foreach zamijenjen for petljom sa brojem stavki izdvojenim izvan uslova, a svojstva stavke se čitaju jednom u lokalne varijable (SubmitOrder1).` | `648.98 (72.55)` | `1656.55 (174.35)` | `[upisati]` | `[upisati]` |
-| **2. Tuning specifičan za .NET (EF Core)** | `97f94ba` | `Umjesto Include cijelog entiteta koristi se AsNoTracking i projekcija samo cijene i količine, a provjera postojanja proizvoda je prebačena u upit (SubmitOrder2).` | `625.32 (70.18)` | `1492.44 (160.13)` | `[upisati]` | `[upisati]` |
-| **3. Tuning logičkih izraza – uređivanje testova i eliminacija ponovljenog podizraza** | `4a8a2a9` | `Testovi su uređeni po cijeni (jeftina poređenja sata prije poziva DateTime.Today), a ponovljeni podizraz originalTotal - total se računa samo jednom (SubmitOrder3).` | `626.28 (72.58)` | `1492.44 (160.13)` | `[upisati]` | `[upisati]` |
+| **0. Baseline (prije tuninga)** | `08351d1` | `Početno stanje metode SubmitOrder` | `664.11 (70.54)` | `1656.55 (174.35)` | `16` | `40` |
+| **1. Tuning petlji – minimiziranje rada unutar petlje** | `27d8c42` | `foreach zamijenjen for petljom sa brojem stavki izdvojenim izvan uslova, a svojstva stavke se čitaju jednom u lokalne varijable (SubmitOrder1).` | `648.98 (72.55)` | `1656.55 (174.35)` | `16` | `39` |
+| **2. Tuning specifičan za .NET (EF Core)** | `97f94ba` | `Umjesto Include cijelog entiteta koristi se AsNoTracking i projekcija samo cijene i količine, a provjera postojanja proizvoda je prebačena u upit (SubmitOrder2).` | `625.32 (70.18)` | `1492.44 (160.13)` | `16` | `39` |
+| **3. Tuning logičkih izraza – uređivanje testova i eliminacija ponovljenog podizraza** | `4a8a2a9` | `Testovi su uređeni po cijeni (jeftina poređenja sata prije poziva DateTime.Today), a ponovljeni podizraz originalTotal - total se računa samo jednom (SubmitOrder3).` | `626.28 (72.58)` | `1492.44 (160.13)` | `16` | `39` |
 
-![Benchmark](dodatak_izvjestaju/Lamija/Benchmark.png)
 
 ### 3.2. Diskusija (Performanse vs. Kvalitet koda)
 
 **Git commit hash sa implementiranim promjenama:** `4a8a2a9` (benchmark projekat: `0db32d6`)
 
-**Kratka analiza (maksimalno 4 rečenice):** `Tuning petlje je smanjio vrijeme za samo 2.3% (664.11 → 648.98 μs), što je unutar greške mjerenja (±12.5 μs), a memorija se nije promijenila, jer JIT kompajler već optimizuje foreach nad List<T>, a vrijeme metode određuje upit nad bazom, a ne petlja. Najveći efekat je dao tuning specifičan za EF Core: vrijeme je palo za 5.8% (664.11 → 625.32 μs), a alocirana memorija za 9.9% (1656.55 → 1492.44 KB), jer se ne materijalizuju cijeli entiteti proizvoda i ne prate se promjene nad njima. Tuning logičkih izraza nije dodatno ubrzao metodu (626.28 μs, isto kao faza 2), jer poređenje sata traje nanosekunde u odnosu na mikrosekunde upita, pa ima smisla samo kod čestih poziva sa neispravnim datumom; benchmark je pokrenut dva puta i oba puta je pokazao isti redoslijed faza. [Dodati jednu rečenicu o promjeni McCabe metrike i MI kada se izmjere na Windowsu.]`
+**Kratka analiza (maksimalno 4 rečenice):** `Tuning petlje je smanjio vrijeme za samo 2.3% (664.11 → 648.98 μs), što je unutar greške mjerenja (±12.5 μs), a memorija se nije promijenila, jer JIT kompajler već optimizuje foreach nad List<T>, a vrijeme metode određuje upit nad bazom, a ne petlja. Najveći efekat je dao tuning specifičan za EF Core: vrijeme je palo za 5.8% (664.11 → 625.32 μs), a alocirana memorija za 9.9% (1656.55 → 1492.44 KB), jer se ne materijalizuju cijeli entiteti proizvoda i ne prate se promjene nad njima. Tuning logičkih izraza nije dodatno ubrzao metodu (626.28 μs, isto kao faza 2), jer poređenje sata traje nanosekunde u odnosu na mikrosekunde upita, pa ima smisla samo kod čestih poziva sa neispravnim datumom; benchmark je pokrenut dva puta i oba puta je pokazao isti redoslijed faza. McCabe metrika je u svim fazama ostala 16, jer tuning nije uklonio nijednu odluku (u fazi 2 provjera proizvoda je samo premještena iz if-a u upit), a MI je pao sa 40 na 39 zbog nešto dužeg koda sa dodatnim lokalnim varijablama.`
 
 ---
 
@@ -181,13 +180,13 @@ Refaktorisana verzija je `SubmitOrder4` u `CartsController_SubmitOrder4.cs`, nas
 
 | Metrika (Code Metrics) | Poslije Code Tuninga (Faza 3) | Poslije Refaktoringa (Faza 4) | Promjena ($\Delta$) |
 | :--- | :---: | :---: | :---: |
-| **Ciklomatska kompleksnost ($V(G)$)** | `[upisati]` | `[upisati]` | `[upisati]` |
-| **Broj linija koda (LOC executable)** | `[upisati]` | `[upisati]` | `[upisati]` |
-| **Indeks održavanja (MI)** | `[upisati]` | `[upisati]` | `[upisati]` |
+| **Ciklomatska kompleksnost ($V(G)$)** | `16` | `4` | `-12` |
+| **Broj linija koda (LOC executable)** | `45` | `9` | `-36` |
+| **Indeks održavanja (MI)** | `39` | `62` | `+23` |
 
 **Screenshot finalnog stanja Code Metrics alata:**
-![Metrike nakon refaktoringa](dodatak_izvjestaju/Lamija/CodeMetricsFinalno.png)
+![Metrike nakon refaktoringa](dodatak_izvjestaju/Lamija/CodeMetrics.png)
 
 ### 4.3. Zaključak o refaktoringu
 
-**Kratka analiza (maksimalno 3 rečenice):** `Refaktoring nije mijenjao vanjsko ponašanje, jer svih 11 regresijskih scenarija prolazi i nad SubmitOrder4, a performanse su ostale na nivou faze 2 i 3 (621.40 μs, 1492.43 KB za 1000 stavki). [Upisati: kompleksnost glavne metode je pala sa X na Y, a MI porastao sa X na Y], jer je logika razdvojena u male metode sa jednom odgovornošću koje se mogu zasebno razumjeti i testirati. Ukupna kompleksnost svih novih metoda ostaje slična, jer refaktoring raspoređuje grananja, a ne briše ih.`
+**Kratka analiza (maksimalno 3 rečenice):** `Refaktoring nije mijenjao vanjsko ponašanje, jer svih 11 regresijskih scenarija prolazi i nad SubmitOrder4, a performanse su ostale na nivou faze 2 i 3 (621.40 μs, 1492.43 KB za 1000 stavki). Kompleksnost glavne metode je pala sa 16 na 4, a MI je porastao sa 39 na 62, jer je logika razdvojena u male metode sa jednom odgovornošću koje se mogu zasebno razumjeti i testirati. Ukupna kompleksnost glavne i pomoćnih metoda (4 + 6 + 3 + 4 + 2 + 1 = 20) ostaje slična, jer refaktoring raspoređuje grananja, a ne briše ih.`
