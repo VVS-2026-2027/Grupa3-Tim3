@@ -100,8 +100,14 @@ Napomena: Identity novim korisnicima obično postavlja LockoutEnabled = true, pa
 
 **Screenshot Test Runner-a i Code Coverage alata:**
 
-![Testovi](dodatak_izvjestaju/Ernad/Testovi.png)
-![Pokrivenost](dodatak_izvjestaju/Ernad/CodeCoverage.png)
+![Testovi](dodatak_izvjestaju/Ernad/Testovi.PNG)
+
+![Pokrivenost klase](dodatak_izvjestaju/Ernad/CodeCoverage1.PNG)
+
+![Pokrivenost metode 1/2](dodatak_izvjestaju/Ernad/CodeCoverage2.PNG)
+
+![Pokrivenost metode 2/2](dodatak_izvjestaju/Ernad/CodeCoverage3.PNG)
+
 
 ---
 
