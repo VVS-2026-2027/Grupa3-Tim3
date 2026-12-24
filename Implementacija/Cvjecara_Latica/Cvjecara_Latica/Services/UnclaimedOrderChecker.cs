@@ -8,13 +8,17 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 
-public class UnclaimedOrderChecker : BackgroundService
+public partial class UnclaimedOrderChecker : BackgroundService
 {
     private readonly IServiceProvider _serviceProvider;
+    private readonly TimeSpan _interval;
 
-    public UnclaimedOrderChecker(IServiceProvider serviceProvider)
+    public double UkupnaNaknada { get; private set; }
+
+    public UnclaimedOrderChecker(IServiceProvider serviceProvider, TimeSpan? interval = null)
     {
         _serviceProvider = serviceProvider;
+        _interval = interval ?? TimeSpan.FromHours(24);
     }
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
@@ -28,17 +32,26 @@ public class UnclaimedOrderChecker : BackgroundService
                     var _context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
                     var _emailService = scope.ServiceProvider.GetRequiredService<IEmailService>();
 
-                    // 1. Podsjetnici
+                    // 1. Podsjetnici i naknada za cuvanje
                     var unclaimedOrders = await _context.Orders
                         .Where(o => !o.IsPickedUp && o.DeliveryDate < DateTime.Now)
                         .Include(o => o.Person)
                         .ToListAsync();
 
+                    UkupnaNaknada = 0;
                     foreach (var order in unclaimedOrders)
                     {
                         var person = order.Person;
                         if (person != null)
                         {
+                            // 5% po punom danu kasnjenja, najvise 50%
+                            int dani = (int)(DateTime.Now - order.DeliveryDate).TotalDays;
+                            double stopa = dani * 0.05;
+                            if (stopa > 0.5)
+                            {
+                                stopa = 0.5;
+                            }
+                            UkupnaNaknada += order.TotalAmountToPay * stopa;
                             await _emailService.SendReminder(person.Email);
                         }
                     }
@@ -71,7 +84,7 @@ public class UnclaimedOrderChecker : BackgroundService
                 // Po potrebi loguj u bazu ili fajl
             }
 
-            await Task.Delay(TimeSpan.FromHours(24), stoppingToken);
+            await Task.Delay(_interval, stoppingToken);
         }
     }
 }
