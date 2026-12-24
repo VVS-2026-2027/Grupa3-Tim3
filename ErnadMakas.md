@@ -26,8 +26,8 @@ Originalna metoda nije sadržavala algoritam preračunavanja, koji zadatak traž
 
 ### 1.2. Kontrolni graf i IDE Code Metrics
 
-![CFG](dodatak_izvjestaju/Ernad/KontrolniGraf.png)
-![Code Metrics](dodatak_izvjestaju/Ernad/CodeMetrics0.png)
+![CFG](dodatak_izvjestaju/Ernad/Ernad_KontrolniGraf0.png)
+![Code Metrics](dodatak_izvjestaju/Ernad/Ernad_CodeMetrics.png)
 
 n = 17, e = 24, V(G) = e − n + 2 = 9 (8 čvorova odluke + 1).
 
