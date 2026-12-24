@@ -62,7 +62,7 @@ Putanje su bazni skup; stvarni testovi prolaze i kroz prvu petlju prije druge.
 
 ## 2. White-box testiranje
 
-**Git commit hash sa implementiranim testovima:** `[hash]`
+**Git commit hash sa implementiranim testovima:** 94cfda8
 
 ### 2.1. Primijenjene tehnike i pokrivenost (Code Coverage)
 
