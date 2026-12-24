@@ -27,16 +27,12 @@ Originalna metoda nije sadržavala algoritam preračunavanja, koji zadatak traž
 | **Dubina nasljeđivanja / Coupling** | - | `2 / 26` | `Depth of Inheritance je na nivou klase UnclaimedOrderChecker (2), a Class Coupling za ExecuteAsync je 26.` |
 
 ### 1.2. Kontrolni graf i IDE Code Metrics
-<<<<<<< HEAD
 
 * **Rukom nacrtan kontrolni graf (CFG):**
   ![KontrolniGraf (CFG)](dodatak_izvjestaju/Ernad/Ernad_KontrolniGraf0.PNG)
 * **Screenshot IDE Code Metrics alata:**
   ![Code Metrics](dodatak_izvjestaju/Ernad/Ernad_CodeMetrics.PNG)
-=======
-![KontrolniGraf (CFG)](dodatak_izvjestaju/Ernad/Ernad_KontrolniGraf0.PNG)
-![Code Metrics](dodatak_izvjestaju/Ernad/Ernad_CodeMetrics.PNG)
->>>>>>> 893f7181f93b57802d1d4d39190551253398ef00
+
 
 **Proračun:**
 
