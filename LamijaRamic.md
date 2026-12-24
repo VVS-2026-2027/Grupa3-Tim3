@@ -82,7 +82,7 @@ Testovi se nalaze u `Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/Lamija
 | **Branch (Decision) coverage** | `Da` | `Postignuto 100% grana prema alatu za pokrivenost; pokriveno 11 od 12 baznih putanja (P3 je neizvodljiva).` | `TC01`–`TC09`, `TC13`–`TC16`, `TC21`, `TC23` |
 | **Condition coverage** | `Da` | `Primijenjeno na složeni uslov datuma (3 uslova) i na uslove u pretrazi popusta (vlasnik koda, iskorišten kod).` | `TC07`–`TC12`, `TC17`, `TC18` |
 | **MCDC coverage** | `Da` | `Primijenjeno na uslov A ∥ B ∥ C (A: manje od 2 dana, B: prije 9h, C: 17h ili kasnije), N + 1 = 4 testa.` | `TC07`, `TC08`, `TC09`, `TC10` |
-| **Loop coverage** | `Da` | `Petlja kroz stavke korpe: 0, 1, 2 i više (15) prolaza.` | `TC02`, `TC01`, `TC19`, `TC20` |
+| **Loop coverage** | `Da` | `Po strategiji za jednostavnu petlju (Predavanje 8): 0, 1, 2 i m (15) prolaza; slučajevi n−1, n i n+1 nisu primjenjivi jer korpa nema gornju granicu broja stavki, pa je umjesto toga testiran prag količinskog popusta (9 i 10 komada).` | `TC02`, `TC01`, `TC19`, `TC20`, `TC05`, `TC06` |
 | **Data flow coverage** | `Da` | `Def-use parovi za total (def u petlji → redef kod količinskog i promo popusta → use u ViewBag.Total i TempData) i ukupnoKomada (def u petlji → use u uslovu >= 10).` | `TC05`, `TC06`, `TC22` |
 | **Path coverage** | `Ne` | `Petlja daje beskonačan broj putanja; umjesto toga pokriven je bazni skup od 12 putanja (11 izvodljivih).` | `TC01`–`TC05`, `TC07`–`TC09`, `TC13`–`TC16` |
 
