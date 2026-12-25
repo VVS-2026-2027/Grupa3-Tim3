@@ -15,10 +15,10 @@ Za svaki scenarij pokretač pripremi 16 ili 256 proizvoda, izvrši 600 zagrijava
 Za historijski commit izdvoji njegov kod u poseban direktorij pomoću `git archive`, pa pokretaču proslijedi apsolutnu putanju do arhivske aplikacije kao MSBuild svojstvo `SearchAppProject`. Opcija `--http` pokreće testnu MVC postavku i provjerava rutu i sadržaj Razor prikaza kroz tri lokalna HTTP zahtjeva.
 
 ```bash
-dotnet build dodatak_izvjestaju/Haris_Tucakovic/03-tuning/benchmark/Benchmark.csproj \
+dotnet build dodatak_izvjestaju/Haris/03-tuning/benchmark/Benchmark.csproj \
   -c Release -p:SearchAppProject="/putanja/do/arhivske/Cvjecara_Latica.csproj"
 DOTNET_TieredCompilation=0 taskset -c 0 dotnet \
-  dodatak_izvjestaju/Haris_Tucakovic/03-tuning/benchmark/bin/Release/net8.0/Benchmark.dll
+  dodatak_izvjestaju/Haris/03-tuning/benchmark/bin/Release/net8.0/Benchmark.dll
 ```
 
 `AsNoTracking` je namijenjen postojećoj MVC akciji koja čita u svježem kontekstu po zahtjevu. Ako drugi poziv unaprijed učita entitete i zatim ih izmijeni u istom kontekstu, praćeni i ne-praćeni upit imaju različitu semantiku. Rezultati mjerenja odnose se na aplikacijski proces s InMemory providerom. Utjecaj SQL Servera, transporta i SQL plana ostaje za testnu SQL instancu.

@@ -26,9 +26,9 @@ Prije proširenja metoda je imala ručni McCabe 13, ali nije imala petlju ni pre
 
 ### 1.2. Kontrolni graf i IDE Code Metrics
 
-* **Rukom nacrtan kontrolni graf (CFG):** Ručni crtež treba priložiti. [Digitalni CFG](dodatak_izvjestaju/Haris_Tucakovic/KontrolniGraf.svg)
-* **Screenshot IDE Code Metrics alata:** IDE snimak treba priložiti. [Roslyn CLI izlaz](dodatak_izvjestaju/Haris_Tucakovic/01-mccabe/roslyn-baseline.log)
-* **Raspisane putanje u kontrolnom grafu:** $V(G) = E - N + 2 = 45 - 30 + 2 = 17$. [Oblici putanja i 17 nezavisnih putanja](dodatak_izvjestaju/Haris_Tucakovic/01-mccabe/putanje.md)
+* **Rukom nacrtan kontrolni graf (CFG):** Ručni crtež treba priložiti. [Digitalni CFG](dodatak_izvjestaju/Haris/KontrolniGraf.svg)
+* **Screenshot IDE Code Metrics alata:** IDE snimak treba priložiti. [Roslyn CLI izlaz](dodatak_izvjestaju/Haris/01-mccabe/roslyn-baseline.log)
+* **Raspisane putanje u kontrolnom grafu:** $V(G) = E - N + 2 = 45 - 30 + 2 = 17$. [Oblici putanja i 17 nezavisnih putanja](dodatak_izvjestaju/Haris/01-mccabe/putanje.md)
 
 ### 1.3. Diskusija kvaliteta koda
 
@@ -62,25 +62,25 @@ Prije proširenja metoda je imala ručni McCabe 13, ali nije imala petlju ni pre
 | **TC-04** | `SearchResults_CombinedFilters_SummarizesOnlyMatchingProducts` | Boje red/yellow, raspon 10–20 USD | ID-jevi 1, 2 i 4, min. 10, maks. 20, prosjek 50/3, zbir 50 | 7→8→9, 12→13→14→15→16→17, tri prolaza kroz 21–26 |
 | **TC-05** | `SearchResults_LegacyPriceFormats_PreserveProductSelection` | Rubni unosi, npr. `2USD0` i `10--20` | Isti ID-jevi kao u baselineu i izvorni unos u `ViewData` | 13–19 |
 
-[Matrice uslova, MC/DC i toka podataka](dodatak_izvjestaju/Haris_Tucakovic/02-testovi/matrice.md) · [White-box testovi](Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/HarisTest/Projekat2/HomeControllerSearchStatisticsTests.cs)
+[Matrice uslova, MC/DC i toka podataka](dodatak_izvjestaju/Haris/02-testovi/matrice.md) · [White-box testovi](Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/HarisTest/Projekat2/HomeControllerSearchStatisticsTests.cs)
 
 ### 2.3. Dokaz izvršavanja i pokrivenosti
 
 **Screenshot Test Runner-a i Code Coverage alata:**
 
-Na baselineu su prošla 63 slučaja. Coverlet za `SearchResults` bilježi 100% linija i 42/42 grane. [VSTest TRX](dodatak_izvjestaju/Haris_Tucakovic/02-testovi/pretraga.trx) · [Cobertura XML](dodatak_izvjestaju/Haris_Tucakovic/02-testovi/coverage.cobertura.xml)
+Na baselineu su prošla 63 slučaja. Coverlet za `SearchResults` bilježi 100% linija i 42/42 grane. [VSTest TRX](dodatak_izvjestaju/Haris/02-testovi/pretraga.trx) · [Cobertura XML](dodatak_izvjestaju/Haris/02-testovi/coverage.cobertura.xml)
 
-![VSTest nakon integracije](dodatak_izvjestaju/Haris_Tucakovic/Testovi.png)
+![VSTest nakon integracije](dodatak_izvjestaju/Haris/Testovi.png)
 
-![Pokrivenost metode u ReportGeneratoru](dodatak_izvjestaju/Haris_Tucakovic/CodeCoverage.png)
+![Pokrivenost metode u ReportGeneratoru](dodatak_izvjestaju/Haris/CodeCoverage.png)
 
-[Završni build, testovi i provjera MVC rute](dodatak_izvjestaju/Haris_Tucakovic/ZavrsnaProvjera.log)
+[Završni build, testovi i provjera MVC rute](dodatak_izvjestaju/Haris/ZavrsnaProvjera.log)
 
 ---
 
 ## 3. Code Tuning (Optimizacija performansi)
 
-**Alat korišten za mjerenje:** `Stopwatch` i `GC.GetAllocatedBytesForCurrentThread()`, 600 zagrijavajućih poziva i 7 × 1200 mjerenih poziva po scenariju u Release konfiguraciji na EF Core InMemory. [Svi scenariji, sirovi rezultati i pokretač](dodatak_izvjestaju/Haris_Tucakovic/03-tuning/mjerenje.md)
+**Alat korišten za mjerenje:** `Stopwatch` i `GC.GetAllocatedBytesForCurrentThread()`, 600 zagrijavajućih poziva i 7 × 1200 mjerenih poziva po scenariju u Release konfiguraciji na EF Core InMemory. [Svi scenariji, sirovi rezultati i pokretač](dodatak_izvjestaju/Haris/03-tuning/mjerenje.md)
 
 ### 3.1. Pregled primijenjenih tehnika i rezultata mjerenja
 
@@ -121,7 +121,7 @@ Medijani su za poziv bez filtera i za cjenovni raspon u zagradi, oba nad katalog
 | **Broj linija koda (LOC)** | 83 izvorne | 44 izvorne | −39 |
 | **Indeks održavanja (MI)** | 38 | 47 | +9 |
 
-**Screenshot finalnog stanja Code Metrics alata:** IDE snimak treba priložiti. [Roslyn CLI izlaz nakon refaktoringa](dodatak_izvjestaju/Haris_Tucakovic/04-refaktoring/roslyn.log)
+**Screenshot finalnog stanja Code Metrics alata:** IDE snimak treba priložiti. [Roslyn CLI izlaz nakon refaktoringa](dodatak_izvjestaju/Haris/04-refaktoring/roslyn.log)
 
 ### 4.3. Zaključak o refaktoringu
 
