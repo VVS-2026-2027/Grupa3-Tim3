@@ -5,7 +5,7 @@ namespace Cvjecara_Latica.Tests.HarisTest;
 
 public partial class HomeControllerTests
 {
-    // Loop, branch i data flow: jedan, dva i više prolaza, uz rastuće, opadajuće i jednake cijene.
+    // Loop, branch i data flow: različiti brojevi prolaza i promjene ekstrema.
     [TestMethod]
     [DataRow(new double[] { 20 }, 20d, 20d, 20d, 20d)]
     [DataRow(new double[] { 10, 20 }, 10d, 20d, 15d, 30d)]
@@ -26,7 +26,7 @@ public partial class HomeControllerTests
         Assert.AreEqual(new SearchPriceStatistics(minimum, maximum, average, total), result.ViewData["PriceStatistics"]);
     }
 
-    // Loop i branch: nula prolaza u praznoj bazi i nakon filtera koji isključi svaki proizvod.
+    // Loop i branch: prazna baza ili filter bez pogodaka.
     [TestMethod]
     [DataRow(false, null)]
     [DataRow(true, "Not found")]
@@ -43,7 +43,7 @@ public partial class HomeControllerTests
         Assert.IsNull(result.ViewData["PriceStatistics"]);
     }
 
-    // Statement i data flow: zbir i prosjek koriste samo rezultate oba aktivna filtera.
+    // Statement i data flow: statistika nakon kombinovanih filtera.
     [TestMethod]
     public void SearchResults_CombinedFilters_SummarizesOnlyMatchingProducts()
     {
@@ -61,7 +61,7 @@ public partial class HomeControllerTests
         Assert.AreEqual(50d / 3, statistics.Average);
     }
 
-    // Condition, MC/DC i osnovne putanje: izolovati svaki filter nad istim proizvodom i svaki ishod parsiranja.
+    // Condition, MC/DC i putanje: ishodi pojedinačnih filtera i parsiranja.
     [TestMethod]
     [DataRow(null, null, null, null, null)]
     [DataRow("Target", null, null, null, null)]
@@ -90,7 +90,7 @@ public partial class HomeControllerTests
         Assert.AreEqual(new SearchPriceStatistics(20, 20, 20, 20), result.ViewData["PriceStatistics"]);
     }
 
-    // Condition i data flow: parser cijene zadržava postojeća pravila na rubnim formatima.
+    // Condition i data flow: rubni formati cijena.
     [TestMethod]
     [DataRow("2USD0", "2,4")]
     [DataRow("USD20USD", "2,4")]

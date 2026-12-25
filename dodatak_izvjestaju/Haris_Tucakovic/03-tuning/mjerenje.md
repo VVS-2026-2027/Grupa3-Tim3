@@ -7,9 +7,9 @@ Za svaki scenarij pokretač pripremi 16 ili 256 proizvoda, izvrši 600 zagrijava
 | Verzija | Commit | Sirovi podaci | Roslyn | Regresija |
 | --- | --- | --- | --- | --- |
 | Prošireni baseline | `1f11dab` | [CSV](baseline.csv) | [izlaz](../01-mccabe/roslyn-baseline.log) | [solution](../01-mccabe/build-i-testovi.log), [MVC](../01-mccabe/http.log) |
-| 1 · Bez praćenja | `c39d182` | [CSV](t1.csv) | [izlaz](t1-roslyn.log) | [VSTest](t1-testovi.log) |
-| 2 · Span | `7801aeb` | [CSV](t2.csv) | [izlaz](t2-roslyn.log) | [VSTest](t2-testovi.log) |
-| 3 · Kompilirani upit | `0228d23` | [CSV](t3.csv) | [izlaz](t3-roslyn.log) | [VSTest](t3-testovi.log) |
+| 1 · Bez praćenja | `c39d182` | [CSV](t1.csv) | [izlaz](t1-roslyn.log) | [VSTest](regresija.log) |
+| 2 · Span | `7801aeb` | [CSV](t2.csv) | [izlaz](t2-roslyn.log) | [VSTest](regresija.log) |
+| 3 · Kompilirani upit | `0228d23` | [CSV](t3.csv) | [izlaz](t3-roslyn.log) | [VSTest](regresija.log) |
 | Refaktoring | `ef9324f` | [CSV](../04-refaktoring/final.csv) | [izlaz](../04-refaktoring/roslyn.log) | [solution](../04-refaktoring/solution.log), [MVC](../04-refaktoring/http.log) |
 
 Za historijski commit izdvoji njegov kod u poseban direktorij pomoću `git archive`, pa pokretaču proslijedi apsolutnu putanju do arhivske aplikacije kao MSBuild svojstvo `SearchAppProject`. Opcija `--http` pokreće testnu MVC postavku i provjerava rutu i sadržaj Razor prikaza kroz tri lokalna HTTP zahtjeva.

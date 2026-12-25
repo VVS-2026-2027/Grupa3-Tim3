@@ -311,7 +311,6 @@ namespace Cvjecara_Latica.Controllers
             UnfilteredSearchQueries = new();
 
         [HttpGet]
-        [HttpGet]
         public IActionResult SearchResults(string query, List<string> flowerTypes, List<string> colors, string category, string price)
         {
             return SearchResults3(query, flowerTypes, colors, category, price);

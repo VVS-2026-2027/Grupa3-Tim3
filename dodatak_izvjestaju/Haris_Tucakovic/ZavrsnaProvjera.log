@@ -1,0 +1,22 @@
+Završna provjera nakon integracije (merge 2671cdc)
+
+Release build
+    77 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:05.99
+
+HarisTest
+Passed!  - Failed:     0, Passed:   187, Skipped:     0, Total:   187, Duration: 825 ms - Cvjecara_Latica.Tests.dll (net8.0)
+
+SearchResults
+Passed!  - Failed:     0, Passed:    63, Skipped:     0, Total:    63, Duration: 773 ms - Cvjecara_Latica.Tests.dll (net8.0)
+
+Kompletan solution
+  Skipped SubmitOrder_PromoKodKojiJosNijePoceo_NePrimjenjujePopust
+Passed!  - Failed:     0, Passed:   688, Skipped:     1, Total:   689, Duration: 1 s - Cvjecara_Latica.Tests.dll (net8.0)
+
+Lokalna MVC provjera s InMemory podacima
+200 /Home/SearchResults; provjeren Razor sadržaj
+200 /Home/SearchResults?colors=red&price=7; provjeren Razor sadržaj
+200 /Home/SearchResults?query=Missing; provjeren Razor sadržaj

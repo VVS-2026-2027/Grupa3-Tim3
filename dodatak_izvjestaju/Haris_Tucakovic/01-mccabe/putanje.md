@@ -1,6 +1,6 @@
 # Kontrolni graf i putanje proširenog baselinea
 
-[Graf sa numerisanim čvorovima](cfg.svg) · [Izvor grafa i popis grana](cfg.dot)
+[Graf sa numerisanim čvorovima](../KontrolniGraf.svg) · [Izvor grafa i popis grana](cfg.dot)
 
 **Proračun.** Za normalne završetke akcije graf ima 30 čvorova, 45 grana i jednu povezanu komponentu. Zato je `V(G) = E − N + 2P = 45 − 30 + 2 = 17`. Provjera brojanjem daje 16 odluka plus 1. Tu ulazi osam `if`/ `else if` odluka, četiri dodatna čvora kratkog spoja, ulaz/izlaz iz `foreach`, dvije odluke za ekstreme i ternarni izraz za praznu listu. Izuzetke providera i implicitno rukovanje enumeratorom kompajlera graf posmatra izvan normalnog toka akcije.
 
@@ -14,7 +14,7 @@
 
 ## Izvodive nezavisne putanje
 
-Svaki red prikazuje konkretan ulaz i redoslijed čvorova. Ostali filteri su `null`. Proizvod pojedinačne cijene 20 ima naziv `Target`, vrstu `Rose`, boju `Red` i kategoriju `Bouquet`. Broj prolaza po svakoj grani formira jedan vektor po putanji. Rang tih 17 vektora je 17, provjeren racionalnom Gaussovom eliminacijom. [Skripta za provjeru](provjeri_cfg.py) · [Izlaz](provjera-cfg.log)
+Svaki red prikazuje konkretan ulaz i redoslijed čvorova. Ostali filteri su `null`. Proizvod pojedinačne cijene 20 ima naziv `Target`, vrstu `Rose`, boju `Red` i kategoriju `Bouquet`. Broj prolaza po svakoj grani formira jedan vektor po putanji. Rang tih 17 vektora je 17, provjeren racionalnom Gaussovom eliminacijom. [Skripta za provjeru](provjeri_cfg.py)
 
 | Putanja | Ulaz i cijene rezultata | Čvorovi |
 | --- | --- | --- |
