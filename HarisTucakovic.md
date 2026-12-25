@@ -26,7 +26,9 @@ Prije proširenja metoda je imala ručni McCabe 13, ali nije imala petlju ni pre
 
 ### 1.2. Kontrolni graf i IDE Code Metrics
 
-* **Rukom nacrtan kontrolni graf (CFG):** Ručni crtež treba priložiti. [Digitalni CFG](dodatak_izvjestaju/Haris/KontrolniGraf.svg)
+* **Rukom nacrtan kontrolni graf (CFG):**
+
+  ![Rukom nacrtan kontrolni graf za HomeController.SearchResults](dodatak_izvjestaju/Haris/KontrolniGraf.png)
 * **Screenshot IDE Code Metrics alata:** IDE snimak treba priložiti. [Roslyn, odjeljak Baseline](dodatak_izvjestaju/Haris/CodeMetrics.log)
 * **Raspisane putanje u kontrolnom grafu:** Graf normalnog toka ima 30 čvorova, 45 grana i jednu povezanu komponentu. Zato je $V(G) = E - N + 2 = 45 - 30 + 2 = 17$, odnosno 16 odluka plus 1.
 
