@@ -32,7 +32,7 @@ Prije proširenja metoda je imala ručni McCabe 13, ali nije imala petlju ni pre
 
 Tekst, vrsta, boja, kategorija i cijena obrađuju se redom prije učitavanja rezultata u čvoru 20. Liste vrste i boje mogu biti `null`, prazne ili popunjene. Cijena ima sedam ishoda, od praznog unosa do valjanog raspona. Petlja potom prolazi kroz 21–26 za svaki rezultat. Nakon posljednjeg prolaza ide 21→27→29→30, a za praznu listu 21→27→28→30.
 
-**Izvodive nezavisne putanje (17).** Ostali filteri su `null`. Proizvod cijene 20 ima naziv `Target`, vrstu `Rose`, boju `Red` i kategoriju `Bouquet`. Vektori prolaza kroz grane imaju rang 17. [Izvor CFG-a](Implementacija/Cvjecara_Latica/AlatiHaris/KontrolniGraf.dot) · [Provjera putanja](Implementacija/Cvjecara_Latica/AlatiHaris/provjeri_cfg.py)
+**Izvodive nezavisne putanje (17).** Ostali filteri su `null`. Proizvod cijene 20 ima naziv `Target`, vrstu `Rose`, boju `Red` i kategoriju `Bouquet`. Vektori prolaza kroz grane imaju rang 17.
 
 | Putanja | Ulaz i cijene rezultata | Čvorovi |
 | --- | --- | --- |
@@ -90,7 +90,7 @@ Tekst, vrsta, boja, kategorija i cijena obrađuju se redom prije učitavanja rez
 
 **Uslovi i MC/DC**
 
-`–` označava operand koji kratki spoj preskače u C# toku akcije. Oznake P su iz sekcije 1.2. P01–P13 izvršava `SearchResults_IndependentFilterPaths_ReturnTheSameSingleMatch`, P14 izvršava `SearchResults_NoMatches_OmitsPriceStatistics`, a P15–P17 izvršava `SearchResults_PriceSequence_ReturnsExpectedStatistics`. CSV s četiri proizvoda provjerava i selektivnost filtera kroz očekivane ID-jeve.
+`–` označava preskočen operand. Kod provjera lista i parsiranja raspona parovi ispod koriste maskirajući MC/DC. Kada je raniji uslov lažan, kasniji operandi ne utiču na odluku.
 
 | Odluka | Uslovi s odlukom | MC/DC parovi |
 | --- | --- | --- |
@@ -98,9 +98,17 @@ Tekst, vrsta, boja, kategorija i cijena obrađuju se redom prije učitavanja rez
 | Boja, 7 → 8 | P01 `F,– → F`, P05 `T,F → F`, P06 `T,T → T` | P06/P01 za provjeru null, P06/P05 za sadržaj |
 | Raspon, 14 → 15 → 16 | P10 `F,–,– → F`, P11 `T,F,– → F`, P12 `T,T,F → F`, P13 `T,T,T → T` | P13/P10 za broj dijelova, P13/P11 za minimum, P13/P12 za maksimum |
 
-Za tekstualni OR svaki par posmatra isti proizvod: `QueryName` i `QueryColor` koriste proizvod **1**, `QueryDescription` proizvod **2**, a `QueryFlowerType` proizvod **3**. U svakom je odabran upit koji se podudara samo u odgovarajućem polju tog proizvoda. Drugi član svakog para je `QueryNoMatch`, za koji su sva četiri uslova logički lažna. Na SQL Serveru je predmet provjere rezultat predikata, a C# redoslijed kratkog spoja ostaje dio toka unutar akcije za njene neposredne odluke.
+Za tekstualni OR, `QueryName` i `QueryColor` mijenjaju po jedan uslov za proizvod 1, `QueryDescription` za proizvod 2, a `QueryFlowerType` za proizvod 3. Svaki slučaj se poredi s `QueryNoMatch` za isti proizvod, gdje su sva četiri uslova lažna.
 
-Cjenovni AND: za cijenu 20, `10-20 USD` daje `T,T`, `30-10` daje lažnu donju granicu, a za cijenu 30 i `10-20 USD` gornja je lažna uz istinitu donju. Granice 10 i 20 provjerava `PriceInclusiveRange`.
+CSV slučaj `PriceSinglePointRange` koristi raspon `20-20`. Uslovi su A (`cijena >= 20`) i B (`cijena <= 20`).
+
+| Cijena | Logičke vrijednosti A, B | Odluka |
+| :--- | :---: | :---: |
+| 10 | F, T | F |
+| 20 | T, T | T |
+| 30 | T, F | F |
+
+Par 10 i 20 pokazuje uticaj A, a par 20 i 30 uticaj B. Pri C# kratkom spoju za cijenu 10 operandi se izvrše kao `F,–`. Drugo poređenje je logički tačno iako se preskače. Kod SQL prevoda provjerava se ishod predikata, jer redoslijed evaluacije određuje baza.
 
 **Tok podataka (def-use)**
 
@@ -115,42 +123,42 @@ Cjenovni AND: za cijenu 20, `10-20 USD` daje `T,T`, `30-10` daje lažnu donju gr
 
 **Screenshot Test Runner-a i Code Coverage alata:**
 
-Na baselineu su prošla 63 slučaja. Coverlet za `SearchResults` bilježi 100% linija i 42/42 grane. [VSTest TRX](dodatak_izvjestaju/Haris/Pretraga.trx) · [Cobertura XML](dodatak_izvjestaju/Haris/CodeCoverage.cobertura.xml)
+Na snimku za baseline Coverlet bilježi 100% linija i 42/42 grane metode `SearchResults`.
 
 ![VSTest nakon integracije](dodatak_izvjestaju/Haris/Testovi.png)
 
 ![Pokrivenost metode u ReportGeneratoru](dodatak_izvjestaju/Haris/CodeCoverage.png)
 
-U svakoj od tri faze tuninga prošla su 63 testa pretrage. Nakon integracije Release build je prošao sa 0 grešaka, a kompletan suite imao je 688 prolaza i jedan preskočen test. Prošlo je svih 187 Harisovih testova, a sva tri lokalna HTTP zahtjeva vratila su 200. Izvorni zapis provjere je u commitu `3e1ef06`.
+Svih 63 slučaja prošlo je na `1591bab`. Svaki poredi prikazane proizvode, filtere i statistiku svih verzija. Ruta `/Home/SearchResults` koristi `SearchResults4`.
 
 ---
 
 ## 3. Code Tuning (Optimizacija performansi)
 
-**Alat korišten za mjerenje:** `Stopwatch` i `GC.GetAllocatedBytesForCurrentThread()`, 600 zagrijavajućih poziva i 7 × 1200 mjerenih poziva po scenariju u Release konfiguraciji na EF Core InMemory. [Svi scenariji, sirovi rezultati i pokretač](dodatak_izvjestaju/Haris/BenchmarkRezultati.md)
+**Alat korišten za mjerenje:** `Stopwatch` i `GC.GetAllocatedBytesForCurrentThread()`, 600 zagrijavajućih poziva i 7 × 1200 mjerenih poziva po scenariju u Release konfiguraciji na EF Core InMemory. [Rezultati svih scenarija i pokretanje benchmarka](dodatak_izvjestaju/Haris/BenchmarkRezultati.md)
 
 ### 3.1. Pregled primijenjenih tehnika i rezultata mjerenja
 
-Medijani su za poziv bez filtera i za cjenovni raspon u zagradi, oba nad katalogom od 16 proizvoda. Verzije `SearchResults1`, `SearchResults2` i `SearchResults3` dostupne su u navedenim commitovima.
+Medijani su za pretragu bez filtera, a u zagradi za cjenovni raspon nad istih 16 proizvoda. Hashovi u tabeli označavaju izvorne implementacije, a benchmark i Roslyn metrike svih verzija ponovljeni su na `1591bab`.
 
 | Faza / Tehnika tuninga | Git Commit Hash | Opis izmjene (1 rečenica) | Vrijeme izvršavanja ($\mu s$ / $ms$) | Alocirana memorija (B / KB) | McCabe ($V(G)$) | Indeks održavanja (MI) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **0. Baseline (prije tuninga)** | `1f11dab` | Početno stanje metode | 62,502 (119,143) µs | 54.914,5 (63.609,2) B | 21 | 39 |
-| **1. Upit bez praćenja** | `c39d182` | Čita rezultate pomoću `AsNoTracking()`. | 40,501 (90,430) µs | 41.013,2 (50.474,9) B | 21 | 40 |
-| **2. Parsiranje pomoću spanova** | `7801aeb` | Parsira tipične cijene pomoću `ReadOnlySpan<char>`. | 40,943 (90,146) µs | 41.013,2 (50.306,9) B | 21 | 39 |
-| **3. Kompilirani upit** | `0228d23` | Izvršava upit bez filtera preko unaprijed kompiliranog delegata. | 37,532 (88,930) µs | 39.349,2 (50.306,9) B | 22 | 38 |
+| **0. Baseline (prije tuninga)** | `1f11dab` | `SearchResults` s proračunom statistike. | 61,258 (113,732) µs | 54.914,5 (63.609,2) B | 21 | 39 |
+| **1. Upit bez praćenja** | `c39d182` | `SearchResults1` čita rezultate pomoću `AsNoTracking()`. | 41,536 (89,738) µs | 41.013,2 (50.474,9) B | 21 | 39 |
+| **2. Parsiranje pomoću spanova** | `7801aeb` | `SearchResults2` koristi `ReadOnlySpan<char>` za tipične cijene. | 42,356 (84,624) µs | 41.013,2 (50.594,9) B | 21 | 39 |
+| **3. Kompilirani upit** | `0228d23` | `SearchResults3` koristi kompilirani upit bez aktivnih filtera. | 35,966 (86,323) µs | 39.349,2 (50.306,9) B | 22 | 38 |
 
 ### 3.2. Diskusija (Performanse vs. Kvalitet koda)
 
 **Git commit hash sa implementiranim promjenama:** `0228d23`
 
-**Kratka analiza (maksimalno 4 rečenice):** Na 256 proizvoda upit bez praćenja smanjio je medijan sa 489,295 na 127,512 µs. Span je kod raspona uštedio 168 B po pozivu, uz preklapanje izmjerenih vremena. Kompilirani upit skratio je pretragu bez filtera na InMemory provideru. Dodatna odluka u fazi 3 podigla je McCabe sa 21 na 22 i spustila MI sa 39 na 38.
+**Kratka analiza (maksimalno 4 rečenice):** Bez praćenja, medijan za 256 proizvoda pao je sa 463,455 na 128,462 µs. Kod raspona je verzija sa spanom bila brža, uz 120 B više alokacije po pozivu. Kompilirani upit smanjio je medijan bez filtera sa 42,356 na 35,966 µs za 16 proizvoda. Dodatna odluka podigla je McCabe sa 21 na 22 i spustila MI sa 39 na 38.
 
 ---
 
 ## 4. Refaktoring
 
-**Finalni Git commit hash (nakon refaktoringa):** `ef9324f`
+**Finalni Git commit hash (nakon refaktoringa):** `ef9324f`. Refaktorisano tijelo je sada u `SearchResults4` na `1591bab`.
 
 ### 4.1. Pregled refaktoring koraka po checklisti
 
@@ -164,12 +172,12 @@ Medijani su za poziv bez filtera i za cjenovni raspon u zagradi, oba nad katalog
 
 | Metrika (Code Metrics) | Poslije Code Tuninga (Faza 3) | Poslije Refaktoringa (Faza 4) | Promjena ($\Delta$) |
 | :--- | :---: | :---: | :---: |
-| **Ciklomatska kompleksnost ($V(G)$)** | 22 | 11 | −11 |
-| **Broj linija koda (LOC)** | 83 izvorne | 44 izvorne | −39 |
-| **Indeks održavanja (MI)** | 38 | 47 | +9 |
+| **Ciklomatska kompleksnost ($V(G)$)** | 22 | 11 | -11 |
+| **Broj linija koda (LOC)** | 84 | 45 | -39 |
+| **Indeks održavanja (MI)** | 38 | 46 | +8 |
 
-**Screenshot finalnog stanja Code Metrics alata:** IDE snimak treba priložiti. [Roslyn, odjeljak Refaktoring](dodatak_izvjestaju/Haris/CodeMetrics.log)
+**Screenshot finalnog stanja Code Metrics alata:** IDE snimak treba priložiti. [Roslyn, red SearchResults4](dodatak_izvjestaju/Haris/CodeMetrics.log)
 
 ### 4.3. Zaključak o refaktoringu
 
-**Kratka analiza (maksimalno 3 rečenice):** `SearchResults3` je kraća jer su cjenovni filter i statistika izdvojeni. Pomoćne metode imaju McCabe 8 i 5, a ponašanje pretrage potvrđuju regresijski testovi.
+**Kratka analiza (maksimalno 3 rečenice):** `SearchResults4` je kraća jer su cjenovni filter i statistika izdvojeni. Pomoćne metode imaju McCabe 8 i 5, a ponašanje pretrage potvrđuju regresijski testovi.
