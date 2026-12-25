@@ -20,6 +20,11 @@
     <p style="color: #7a1c1c; font-weight: bold;">@ViewBag.Error</p>
 }
 
+@if (!string.IsNullOrEmpty(ViewBag.Hint))
+{
+    <p style="color: #7a1c1c;">@ViewBag.Hint</p>
+}
+
 @if (TempData["ResentMessage"] != null)
 {
     <p style="color: #7a1c1c;">@TempData["ResentMessage"]</p>
@@ -36,7 +41,9 @@
 <p id="timer" style="color: #7a1c1c; font-weight: bold; margin-top: 10px;"></p>
 
 <script>
-    let seconds = 120;
+    //let seconds = 120;
+    let seconds = @(ViewBag.RemainingSeconds ?? 120);
+
     const timerElement = document.getElementById("timer");
     const verifyButton = document.getElementById("verifyBtn");
 

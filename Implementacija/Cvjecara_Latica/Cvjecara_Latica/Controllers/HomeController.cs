@@ -137,10 +137,10 @@ namespace Cvjecara_Latica.Controllers
                 //dodano
                 if (result.Succeeded)
                 {
-                    // Generiši 6-cifreni kod
+                    // Generiï¿½i 6-cifreni kod
                     var code = new Random().Next(100000, 999999).ToString();
 
-                    // Privremeno èuvaj u sesiji
+                    // Privremeno ï¿½uvaj u sesiji
                     TempData["VerificationCode"] = code;
                     TempData["UserEmail"] = user.Email;
                     TempData["CodeGeneratedAt"] = DateTime.UtcNow;
@@ -150,7 +150,7 @@ namespace Cvjecara_Latica.Controllers
                     TempData.Keep("CodeGeneratedAt");
 
 
-                    // Pošalji email
+                    // Poï¿½alji email
                     await _emailService.SendEmailAsync(
                         user.Email,
                         "Email Verification Code",
@@ -225,14 +225,26 @@ namespace Cvjecara_Latica.Controllers
             if (storedCode == null || codeTime == null || email == null)
             {
                 ViewBag.Error = "Code has expired. Please register again.";
+                ViewBag.RemainingSeconds = 0;
                 return View();
             }
 
-            // Provjera da li je prošlo više od 2 minute
+            // Provjera da li je proslo vise od 2 minute
             if (DateTime.UtcNow - codeTime > TimeSpan.FromMinutes(2))
             {
                 ViewBag.Error = "Code expired. Please request a new one.";
+                ViewBag.RemainingSeconds = 0;
                 return View();
+            }
+
+            // Prosirenje: brojanje znakova koji nisu cifre
+            int invalidCharacters = 0;
+            foreach (char c in code ?? string.Empty)
+            {
+                if (c < '0' || c > '9')
+                {
+                    invalidCharacters++;
+                }
             }
 
             if (code == storedCode)
@@ -247,9 +259,17 @@ namespace Cvjecara_Latica.Controllers
                 return View("VerificationSuccess");
             }
 
+            if (invalidCharacters > 0)
+            {
+                ViewBag.Hint = $"The code contains only digits. Invalid characters: {invalidCharacters}.";
+            }
+
+            // Prosirenje: preracunavanje preostalog vremena
+            ViewBag.RemainingSeconds = 120 - (int)(DateTime.UtcNow - codeTime.Value).TotalSeconds;
             ViewBag.Error = "The code you entered is incorrect.";
             return View();
         }
+
 
         [HttpPost]
         public async Task<IActionResult> ResendCode()
@@ -269,7 +289,7 @@ namespace Cvjecara_Latica.Controllers
                 $"<p>Your new verification code is: <strong>{code}</strong></p>"
             );
 
-            TempData.Keep(); // da se podaci zadrže još jedan request
+            TempData.Keep(); // da se podaci zadrï¿½e joï¿½ jedan request
             TempData["ResentMessage"] = "A new code has been sent to your email.";
 
             return RedirectToAction("VerifyCode");
@@ -301,7 +321,7 @@ namespace Cvjecara_Latica.Controllers
 
         public IActionResult Filter(string type, string color, string category, string price)
         {
-            // Ovdje kasnije dodaj pretragu iz baze, sada šaljemo samo View
+            // Ovdje kasnije dodaj pretragu iz baze, sada ï¿½aljemo samo View
             return View("FilteredResults");
         }
         [NonAction]
