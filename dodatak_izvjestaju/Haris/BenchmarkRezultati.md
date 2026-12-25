@@ -19,5 +19,3 @@ for verzija in 0 1 2 3 4; do
   DOTNET_TieredCompilation=0 taskset -c 0 dotnet run --project "$projekt" -c Release --no-build -- "$verzija"
 done
 ```
-
-[Roslyn izlaz](CodeMetrics.log) dobija se iz [Probe.csproj](../../Implementacija/Cvjecara_Latica/AlatiHaris/CodeMetrics/Probe.csproj) uz SDK 11.0.101. Argumenti su direktorij aplikacije izgrađene u Release konfiguraciji i net8.0 direktoriji paketa `Microsoft.NETCore.App.Ref` i `Microsoft.AspNetCore.App.Ref`, oba verzije 8.0.34.
