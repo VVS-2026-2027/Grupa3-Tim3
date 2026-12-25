@@ -1,2 +1,3 @@
 coverage/
 TestResults/
+BenchmarkDotNet.Artifacts/
