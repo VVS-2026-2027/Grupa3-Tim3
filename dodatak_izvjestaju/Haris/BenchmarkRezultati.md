@@ -1,6 +1,6 @@
 # Benchmark rezultati
 
-[175 pojedinačnih mjerenja](BenchmarkMjerenja.csv) · [Roslyn metrike po fazama](CodeMetrics.log) · [Regresijski rezultati](ZavrsnaProvjera.log)
+[175 pojedinačnih mjerenja](BenchmarkMjerenja.csv) · [Roslyn metrike po fazama](CodeMetrics.log)
 
 ## Uslovi i ponavljanje mjerenja
 
@@ -11,17 +11,17 @@ Svaki poziv uključuje kreiranje i oslobađanje konteksta, upit, izračun i prip
 Za pojedinu fazu izdvoji commit naveden u CSV-u u zaseban direktorij pomoću `git archive`. U naredbi zamijeni putanju do aplikacije iz te kopije. Bez parametra `SearchAppProject` pokretač koristi trenutnu aplikaciju.
 
 ```bash
-dotnet build dodatak_izvjestaju/Haris/alati/benchmark/Benchmark.csproj \
+dotnet build Implementacija/Cvjecara_Latica/Cvjecara_Latica.BenchmarkHaris/Cvjecara_Latica.BenchmarkHaris.csproj \
   -c Release -p:SearchAppProject="/putanja/do/arhivske/Cvjecara_Latica.csproj"
 DOTNET_TieredCompilation=0 taskset -c 0 dotnet \
-  dodatak_izvjestaju/Haris/alati/benchmark/bin/Release/net8.0/Benchmark.dll
+  Implementacija/Cvjecara_Latica/Cvjecara_Latica.BenchmarkHaris/bin/Release/net8.0/Cvjecara_Latica.BenchmarkHaris.dll
 ```
 
-Za statičke metrike pokreni [Probe.csproj](alati/roslyn/Probe.csproj) s .NET SDK-om 11.0.101. Argumenti su direktorij aplikacije izgrađene u Release konfiguraciji te net8.0 referentni direktoriji paketa `Microsoft.NETCore.App.Ref` i `Microsoft.AspNetCore.App.Ref`, oba verzije 8.0.34. Metrike tuninga pripadaju numerisanim metodama koje sadrže obradu.
+Za statičke metrike pokreni [Probe.csproj]../../Implementacija/Cvjecara_Latica/AlatiHaris/CodeMetrics/Probe.csproj s .NET SDK-om 11.0.101. Argumenti su direktorij aplikacije izgrađene u Release konfiguraciji te net8.0 referentni direktoriji paketa `Microsoft.NETCore.App.Ref` i `Microsoft.AspNetCore.App.Ref`, oba verzije 8.0.34. Metrike tuninga pripadaju numerisanim metodama koje sadrže obradu.
 
 ## Medijani po scenariju
 
-Svaka ćelija prikazuje µs/poziv i B/poziv. Rasponi pojedinačnih mjerenja ostaju u CSV datotekama.
+Svaka ćelija prikazuje µs/poziv i B/poziv. Rasponi pojedinačnih mjerenja ostaju u CSV-u.
 
 | Scenarij | Pronađeno | Baseline | T1 | T2 | T3 | Refaktoring |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |

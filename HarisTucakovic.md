@@ -28,7 +28,31 @@ Prije proširenja metoda je imala ručni McCabe 13, ali nije imala petlju ni pre
 
 * **Rukom nacrtan kontrolni graf (CFG):** Ručni crtež treba priložiti. [Digitalni CFG](dodatak_izvjestaju/Haris/KontrolniGraf.svg)
 * **Screenshot IDE Code Metrics alata:** IDE snimak treba priložiti. [Roslyn, odjeljak Baseline](dodatak_izvjestaju/Haris/CodeMetrics.log)
-* **Raspisane putanje u kontrolnom grafu:** $V(G) = E - N + 2 = 45 - 30 + 2 = 17$. [Oblici putanja i 17 nezavisnih putanja](dodatak_izvjestaju/Haris/PutanjeITestovi.md#izvodive-nezavisne-putanje)
+* **Raspisane putanje u kontrolnom grafu:** Graf normalnog toka ima 30 čvorova, 45 grana i jednu povezanu komponentu. Zato je $V(G) = E - N + 2 = 45 - 30 + 2 = 17$, odnosno 16 odluka plus 1.
+
+Tekst, vrsta, boja, kategorija i cijena obrađuju se redom prije učitavanja rezultata u čvoru 20. Liste vrste i boje mogu biti `null`, prazne ili popunjene. Cijena ima sedam ishoda, od praznog unosa do valjanog raspona. Petlja potom prolazi kroz 21–26 za svaki rezultat. Nakon posljednjeg prolaza ide 21→27→29→30, a za praznu listu 21→27→28→30.
+
+**Izvodive nezavisne putanje (17).** Ostali filteri su `null`. Proizvod cijene 20 ima naziv `Target`, vrstu `Rose`, boju `Red` i kategoriju `Bouquet`. Vektori prolaza kroz grane imaju rang 17. [Izvor CFG-a](Implementacija/Cvjecara_Latica/AlatiHaris/KontrolniGraf.dot) · [Provjera putanja](Implementacija/Cvjecara_Latica/AlatiHaris/provjeri_cfg.py)
+
+| Putanja | Ulaz i cijene rezultata | Čvorovi |
+| --- | --- | --- |
+| P01 | Svi filteri null; [20] | 1 → 2 → 4 → 7 → 10 → 12 → 20 → 21 → 22 → 23 → 24 → 25 → 26 → 21 → 27 → 29 → 30 |
+| P02 | query=Target; [20] | 1 → 2 → 3 → 4 → 7 → 10 → 12 → 20 → 21 → 22 → 23 → 24 → 25 → 26 → 21 → 27 → 29 → 30 |
+| P03 | flowerTypes=[]; [20] | 1 → 2 → 4 → 5 → 7 → 10 → 12 → 20 → 21 → 22 → 23 → 24 → 25 → 26 → 21 → 27 → 29 → 30 |
+| P04 | flowerTypes=[rose]; [20] | 1 → 2 → 4 → 5 → 6 → 7 → 10 → 12 → 20 → 21 → 22 → 23 → 24 → 25 → 26 → 21 → 27 → 29 → 30 |
+| P05 | colors=[]; [20] | 1 → 2 → 4 → 7 → 8 → 10 → 12 → 20 → 21 → 22 → 23 → 24 → 25 → 26 → 21 → 27 → 29 → 30 |
+| P06 | colors=[red]; [20] | 1 → 2 → 4 → 7 → 8 → 9 → 10 → 12 → 20 → 21 → 22 → 23 → 24 → 25 → 26 → 21 → 27 → 29 → 30 |
+| P07 | category=bouquet; [20] | 1 → 2 → 4 → 7 → 10 → 11 → 12 → 20 → 21 → 22 → 23 → 24 → 25 → 26 → 21 → 27 → 29 → 30 |
+| P08 | price=bad; [20] | 1 → 2 → 4 → 7 → 10 → 12 → 13 → 18 → 20 → 21 → 22 → 23 → 24 → 25 → 26 → 21 → 27 → 29 → 30 |
+| P09 | price=20; [20] | 1 → 2 → 4 → 7 → 10 → 12 → 13 → 18 → 19 → 20 → 21 → 22 → 23 → 24 → 25 → 26 → 21 → 27 → 29 → 30 |
+| P10 | price=10-20-30; [20] | 1 → 2 → 4 → 7 → 10 → 12 → 13 → 14 → 20 → 21 → 22 → 23 → 24 → 25 → 26 → 21 → 27 → 29 → 30 |
+| P11 | price=bad-20; [20] | 1 → 2 → 4 → 7 → 10 → 12 → 13 → 14 → 15 → 20 → 21 → 22 → 23 → 24 → 25 → 26 → 21 → 27 → 29 → 30 |
+| P12 | price=10-bad; [20] | 1 → 2 → 4 → 7 → 10 → 12 → 13 → 14 → 15 → 16 → 20 → 21 → 22 → 23 → 24 → 25 → 26 → 21 → 27 → 29 → 30 |
+| P13 | price=10-20; [20] | 1 → 2 → 4 → 7 → 10 → 12 → 13 → 14 → 15 → 16 → 17 → 20 → 21 → 22 → 23 → 24 → 25 → 26 → 21 → 27 → 29 → 30 |
+| P14 | Nema proizvoda | 1 → 2 → 4 → 7 → 10 → 12 → 20 → 21 → 27 → 28 → 30 |
+| P15 | [10,20] | 1 → 2 → 4 → 7 → 10 → 12 → 20 → 21 → 22 → 23 → 24 → 25 → 26 → 21 → 22 → 24 → 25 → 26 → 21 → 27 → 29 → 30 |
+| P16 | [20,10] | 1 → 2 → 4 → 7 → 10 → 12 → 20 → 21 → 22 → 23 → 24 → 25 → 26 → 21 → 22 → 23 → 24 → 26 → 21 → 27 → 29 → 30 |
+| P17 | [20,20] | 1 → 2 → 4 → 7 → 10 → 12 → 20 → 21 → 22 → 23 → 24 → 25 → 26 → 21 → 22 → 24 → 26 → 21 → 27 → 29 → 30 |
 
 ### 1.3. Diskusija kvaliteta koda
 
@@ -62,7 +86,30 @@ Prije proširenja metoda je imala ručni McCabe 13, ali nije imala petlju ni pre
 | **TC-04** | `SearchResults_CombinedFilters_SummarizesOnlyMatchingProducts` | Boje red/yellow, raspon 10–20 USD | ID-jevi 1, 2 i 4, min. 10, maks. 20, prosjek 50/3, zbir 50 | 7→8→9, 12→13→14→15→16→17, tri prolaza kroz 21–26 |
 | **TC-05** | `SearchResults_LegacyPriceFormats_PreserveProductSelection` | Rubni unosi, npr. `2USD0` i `10--20` | Isti ID-jevi kao u baselineu i izvorni unos u `ViewData` | 13–19 |
 
-[Matrice uslova, MC/DC i toka podataka](dodatak_izvjestaju/Haris/PutanjeITestovi.md#white-box-matrice-za-searchresults) · [White-box testovi](Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/HarisTest/Projekat2/HomeControllerSearchStatisticsTests.cs)
+[White-box testovi](Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/HarisTest/Projekat2/HomeControllerSearchStatisticsTests.cs)
+
+**Uslovi i MC/DC**
+
+`–` označava operand koji kratki spoj preskače u C# toku akcije. Oznake P su iz sekcije 1.2. P01–P13 izvršava `SearchResults_IndependentFilterPaths_ReturnTheSameSingleMatch`, P14 izvršava `SearchResults_NoMatches_OmitsPriceStatistics`, a P15–P17 izvršava `SearchResults_PriceSequence_ReturnsExpectedStatistics`. CSV s četiri proizvoda provjerava i selektivnost filtera kroz očekivane ID-jeve.
+
+| Odluka | Uslovi s odlukom | MC/DC parovi |
+| --- | --- | --- |
+| Vrsta, 4 → 5 | P01 `F,– → F`, P03 `T,F → F`, P04 `T,T → T` | P04/P01 za provjeru null, P04/P03 za sadržaj |
+| Boja, 7 → 8 | P01 `F,– → F`, P05 `T,F → F`, P06 `T,T → T` | P06/P01 za provjeru null, P06/P05 za sadržaj |
+| Raspon, 14 → 15 → 16 | P10 `F,–,– → F`, P11 `T,F,– → F`, P12 `T,T,F → F`, P13 `T,T,T → T` | P13/P10 za broj dijelova, P13/P11 za minimum, P13/P12 za maksimum |
+
+Za tekstualni OR svaki par posmatra isti proizvod: `QueryName` i `QueryColor` koriste proizvod **1**, `QueryDescription` proizvod **2**, a `QueryFlowerType` proizvod **3**. U svakom je odabran upit koji se podudara samo u odgovarajućem polju tog proizvoda. Drugi član svakog para je `QueryNoMatch`, za koji su sva četiri uslova logički lažna. Na SQL Serveru je predmet provjere rezultat predikata, a C# redoslijed kratkog spoja ostaje dio toka unutar akcije za njene neposredne odluke.
+
+Cjenovni AND: za cijenu 20, `10-20 USD` daje `T,T`, `30-10` daje lažnu donju granicu, a za cijenu 30 i `10-20 USD` gornja je lažna uz istinitu donju. Granice 10 i 20 provjerava `PriceInclusiveRange`.
+
+**Tok podataka (def-use)**
+
+| Podatak | Definicija i upotreba | Dokaz |
+| --- | --- | --- |
+| `products` | Početni `DbSet` i ponovno vezivanje nakon aktivnih filtera, upotreba u idućem filtru i na `ToList()` | P01, P02, P04, P06, P07, P09, P13 i CSV `CombinedFilters` |
+| `min`, `max`, `exact` | Postavlja ih `TryParse`. Predikat koristi vrijednosti na uspješnoj grani; neuspjeh preskače predikat | P08–P13 i CSV s valjanim, nevaljanim i obrnutim rasponom |
+| `minimum`, `maximum` | Početne vrijednosti i ažuriranja ulaze u sljedeći uslov i nepraznu statistiku | P15–P17 i slučaj s četiri proizvoda |
+| `total`, `results.Count` | Zbir prethodnog prolaza ulazi u sljedeći; broj proizvoda određuje ima li statistike i nazivnik prosjeka | P14–P17 i `SearchResults_CombinedFilters_SummarizesOnlyMatchingProducts` |
 
 ### 2.3. Dokaz izvršavanja i pokrivenosti
 
@@ -74,7 +121,7 @@ Na baselineu su prošla 63 slučaja. Coverlet za `SearchResults` bilježi 100% l
 
 ![Pokrivenost metode u ReportGeneratoru](dodatak_izvjestaju/Haris/CodeCoverage.png)
 
-[Završni build, testovi i provjera MVC rute](dodatak_izvjestaju/Haris/ZavrsnaProvjera.log)
+U svakoj od tri faze tuninga prošla su 63 testa pretrage. Nakon integracije Release build je prošao sa 0 grešaka, a kompletan suite imao je 688 prolaza i jedan preskočen test. Prošlo je svih 187 Harisovih testova, a sva tri lokalna HTTP zahtjeva vratila su 200. Izvorni zapis provjere je u commitu `3e1ef06`.
 
 ---
 
