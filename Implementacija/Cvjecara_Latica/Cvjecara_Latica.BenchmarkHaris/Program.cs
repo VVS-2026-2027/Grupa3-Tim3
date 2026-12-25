@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Globalization;
+using System.Net;
 using Cvjecara_Latica.Controllers;
 using Cvjecara_Latica.Data;
 using Cvjecara_Latica.Models;
@@ -19,6 +20,17 @@ if (args is ["--http"])
     return;
 }
 
+var version = args is [] ? "4" : args.Single();
+Func<HomeController, Scenario, IActionResult> search = version switch
+{
+    "0" => (controller, s) => controller.SearchResults(s.Query!, s.Types!, s.Colors!, null!, s.Price!),
+    "1" => (controller, s) => controller.SearchResults1(s.Query!, s.Types!, s.Colors!, null!, s.Price!),
+    "2" => (controller, s) => controller.SearchResults2(s.Query!, s.Types!, s.Colors!, null!, s.Price!),
+    "3" => (controller, s) => controller.SearchResults3(s.Query!, s.Types!, s.Colors!, null!, s.Price!),
+    "4" => (controller, s) => controller.SearchResults4(s.Query!, s.Types!, s.Colors!, null!, s.Price!),
+    _ => throw new ArgumentException("Odaberi verziju od 0 do 4 ili --http.")
+};
+
 const int warmup = 600;
 const int series = 7;
 const int iterations = 1200;
@@ -34,7 +46,7 @@ var scenarios = new[]
 };
 
 Console.WriteLine($"Runtime: {Environment.Version}; OS: {System.Runtime.InteropServices.RuntimeInformation.OSDescription}");
-Console.WriteLine($"Provider: EF Core InMemory; zagrijavanje: {warmup}; mjerenje: {series} x {iterations} poziva po scenariju");
+Console.WriteLine($"Verzija: {version}; EF Core InMemory; zagrijavanje: {warmup}; mjerenje: {series} x {iterations} poziva po scenariju");
 Console.WriteLine("scenario;rezultati;serija;us/poziv;B/poziv");
 foreach (var scenario in scenarios)
 {
@@ -48,7 +60,7 @@ foreach (var scenario in scenarios)
     int matches = 0;
     for (int i = 0; i < warmup; i++)
     {
-        matches = RunSearch(options, scenario);
+        matches = RunSearch(options, scenario, search);
     }
 
     for (int sample = 1; sample <= series; sample++)
@@ -57,7 +69,7 @@ foreach (var scenario in scenarios)
         var start = Stopwatch.GetTimestamp();
         for (int i = 0; i < iterations; i++)
         {
-            matches = RunSearch(options, scenario);
+            matches = RunSearch(options, scenario, search);
         }
         var elapsed = Stopwatch.GetElapsedTime(start);
         var allocated = GC.GetAllocatedBytesForCurrentThread() - before;
@@ -65,11 +77,12 @@ foreach (var scenario in scenarios)
     }
 }
 
-static int RunSearch(DbContextOptions<ApplicationDbContext> options, Scenario scenario)
+static int RunSearch(DbContextOptions<ApplicationDbContext> options, Scenario scenario,
+    Func<HomeController, Scenario, IActionResult> search)
 {
     using var context = new ApplicationDbContext(options);
     using var controller = new HomeController(NullLogger<HomeController>.Instance, null!, null!, context, null!);
-    var result = (ViewResult)controller.SearchResults(scenario.Query!, scenario.Types!, scenario.Colors!, null!, scenario.Price!);
+    var result = (ViewResult)search(controller, scenario);
     return ((List<Product>)result.Model!).Count;
 }
 
@@ -118,6 +131,16 @@ static async Task CheckHttpAsync()
     await CheckPageAsync(client, "/Home/SearchResults", ["Price summary", "Target 1", "Target 2", "6.50 USD", "13.00 USD"], []);
     await CheckPageAsync(client, "/Home/SearchResults?colors=red&price=7", ["Price summary", "Target 2", "7.00 USD"], ["Target 1"]);
     await CheckPageAsync(client, "/Home/SearchResults?query=Missing", ["No products match your search criteria."], ["Price summary"]);
+    for (int version = 1; version <= 4; version++)
+    {
+        var path = $"/Home/SearchResults{version}";
+        using var response = await client.GetAsync(path);
+        if (response.StatusCode != HttpStatusCode.NotFound)
+        {
+            throw new InvalidOperationException($"Verzija ima javnu rutu: {path}.");
+        }
+        Console.WriteLine($"404 {path}");
+    }
     await app.StopAsync();
 }
 

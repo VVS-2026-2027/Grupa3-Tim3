@@ -152,6 +152,7 @@ public partial class HomeControllerTests
             yield return row.Cast<object>().ToArray();
     }
 
+    // Statement, condition i MC/DC: CSV pokriva tekstualni OR i granične cijene, uključujući 20-20.
     [TestMethod]
     [DynamicData(nameof(SearchCasesFromCsv))]
     public void SearchResults_CsvFilters_ReturnsExpectedProductsAndViewData(
@@ -164,7 +165,7 @@ public partial class HomeControllerTests
         var expected = string.IsNullOrEmpty(expectedIds) ? Array.Empty<int>() : expectedIds.Split('|').Select(int.Parse).ToArray();
 
         // Act
-        var result = (ViewResult)_controller.SearchResults(query, types!, selectedColors!, category, price);
+        var result = SearchAndCheckVersions(query, types!, selectedColors!, category, price);
 
         // Assert
         var products = (List<Product>)result.Model!;
@@ -176,6 +177,7 @@ public partial class HomeControllerTests
         Assert.AreEqual(price, result.ViewData["Price"]);
     }
 
+    // Branch: svi filteri su null.
     [TestMethod]
     public void SearchResults_NullFilters_ReturnsAllProducts()
     {
@@ -183,13 +185,14 @@ public partial class HomeControllerTests
         SeedProducts();
 
         // Act
-        var result = (ViewResult)_controller.SearchResults(null!, null!, null!, null!, null!);
+        var result = SearchAndCheckVersions(null!, null!, null!, null!, null!);
 
         // Assert
         CollectionAssert.AreEquivalent(new[] { 1, 2, 3, 4 },
             ((List<Product>)result.Model!).Select(p => p.ProductID).ToArray());
     }
 
+    // Condition i MC/DC: liste filtera postoje i prazne su.
     [TestMethod]
     public void SearchResults_EmptyFilterLists_ReturnsAllProducts()
     {
@@ -197,18 +200,19 @@ public partial class HomeControllerTests
         SeedProducts();
 
         // Act
-        var result = (ViewResult)_controller.SearchResults("", new List<string>(), new List<string>(), "", "");
+        var result = SearchAndCheckVersions("", new List<string>(), new List<string>(), "", "");
 
         // Assert
         Assert.HasCount(4, (List<Product>)result.Model!);
     }
 
+    // Loop: prazna baza daje nula prolaza.
     [TestMethod]
     public void SearchResults_EmptyDatabase_ReturnsEmptyList()
     {
         // Arrange: svaki test dobija vlastitu praznu InMemory bazu.
         // Act
-        var result = (ViewResult)_controller.SearchResults("", null!, null!, "", "");
+        var result = SearchAndCheckVersions("", null!, null!, "", "");
 
         // Assert
         Assert.IsEmpty((List<Product>)result.Model!);

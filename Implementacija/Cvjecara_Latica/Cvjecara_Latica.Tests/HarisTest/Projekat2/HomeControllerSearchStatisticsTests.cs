@@ -1,5 +1,7 @@
+using Cvjecara_Latica.Controllers;
 using Cvjecara_Latica.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Logging.Abstractions;
 
 namespace Cvjecara_Latica.Tests.HarisTest;
 
@@ -18,9 +20,8 @@ public partial class HomeControllerTests
         _context.Products.AddRange(prices.Select((price, index) =>
             Product(index + 1, "Target", "Test description", "Rose", "Red", "Bouquet", price, false)));
         _context.SaveChanges();
-        _context.ChangeTracker.Clear();
 
-        var result = (ViewResult)_controller.SearchResults(null!, null!, null!, null!, null!);
+        var result = SearchAndCheckVersions(null!, null!, null!, null!, null!);
 
         CollectionAssert.AreEqual(prices, ((List<Product>)result.Model!).Select(p => p.Price).ToArray());
         Assert.AreEqual(new SearchPriceStatistics(minimum, maximum, average, total), result.ViewData["PriceStatistics"]);
@@ -37,7 +38,7 @@ public partial class HomeControllerTests
             SeedProducts();
         }
 
-        var result = (ViewResult)_controller.SearchResults(query!, null!, null!, null!, null!);
+        var result = SearchAndCheckVersions(query!, null!, null!, null!, null!);
 
         Assert.IsEmpty((List<Product>)result.Model!);
         Assert.IsNull(result.ViewData["PriceStatistics"]);
@@ -50,7 +51,7 @@ public partial class HomeControllerTests
         SeedProducts();
         var colors = new List<string> { "red", "yellow" };
 
-        var result = (ViewResult)_controller.SearchResults(null!, null!, colors, null!, "10-20 USD");
+        var result = SearchAndCheckVersions(null!, null!, colors, null!, "10-20 USD");
 
         CollectionAssert.AreEquivalent(new[] { 1, 2, 4 }, ((List<Product>)result.Model!).Select(p => p.ProductID).ToArray());
         Assert.AreSame(colors, result.ViewData["Colors"]);
@@ -84,7 +85,7 @@ public partial class HomeControllerTests
         var flowerTypes = ToFilterList(flowerType);
         var colors = ToFilterList(color);
 
-        var result = (ViewResult)_controller.SearchResults(query!, flowerTypes!, colors!, category!, price!);
+        var result = SearchAndCheckVersions(query!, flowerTypes!, colors!, category!, price!);
 
         Assert.AreEqual(1, ((List<Product>)result.Model!).Single().ProductID);
         Assert.AreEqual(new SearchPriceStatistics(20, 20, 20, 20), result.ViewData["PriceStatistics"]);
@@ -102,11 +103,50 @@ public partial class HomeControllerTests
     {
         SeedProducts();
 
-        var result = (ViewResult)_controller.SearchResults(null!, null!, null!, null!, price);
+        var result = SearchAndCheckVersions(null!, null!, null!, null!, price);
 
         CollectionAssert.AreEquivalent(expectedIds.Split(',').Select(int.Parse).ToArray(),
             ((List<Product>)result.Model!).Select(p => p.ProductID).ToArray());
         Assert.AreEqual(price, result.ViewData["Price"]);
+    }
+
+    private ViewResult SearchAndCheckVersions(string? query, List<string>? flowerTypes, List<string>? colors,
+        string? category, string? price)
+    {
+        _context.ChangeTracker.Clear();
+        var baseline = (ViewResult)_controller.SearchResults(query!, flowerTypes!, colors!, category!, price!);
+        var expectedProducts = ProductCards(baseline);
+
+        for (int version = 1; version <= 4; version++)
+        {
+            _context.ChangeTracker.Clear();
+            using var controller = new HomeController(NullLogger<HomeController>.Instance,
+                _users.Object, _signIn.Object, _context, _email.Object);
+            Func<string, List<string>, List<string>, string, string, IActionResult> search = version switch
+            {
+                1 => controller.SearchResults1,
+                2 => controller.SearchResults2,
+                3 => controller.SearchResults3,
+                _ => controller.SearchResults4
+            };
+
+            var actual = (ViewResult)search(query!, flowerTypes!, colors!, category!, price!);
+            var message = $"SearchResults{version}";
+            Assert.AreEqual(baseline.ViewName, actual.ViewName, message);
+            CollectionAssert.AreEqual(expectedProducts, ProductCards(actual), message);
+            CollectionAssert.AreEquivalent(baseline.ViewData.Keys.ToArray(), actual.ViewData.Keys.ToArray(), message);
+            foreach (var (key, value) in baseline.ViewData)
+            {
+                Assert.AreEqual(value, actual.ViewData[key], $"{message}: {key}");
+            }
+        }
+
+        return baseline;
+    }
+
+    private static (int, string, string, double)[] ProductCards(ViewResult result)
+    {
+        return ((List<Product>)result.Model!).Select(p => (p.ProductID, p.Name, p.ImageUrl, p.Price)).ToArray();
     }
 
     private static List<string>? ToFilterList(string? value)
