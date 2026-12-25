@@ -1,8 +1,0 @@
-/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/ErnadTest/CartsControllerDrugiDioTests.cs(536,6): warning MSTEST0052: Remove the 'DynamicDataSourceType' argument to use the default auto detect behavior (https://learn.microsoft.com/dotnet/core/testing/mstest-analyzers/mstest0052) [/home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/Cvjecara_Latica.Tests.csproj]
-  Cvjecara_Latica.Tests -> /home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll
-Test run for /home/haris/Documents/vvs/Grupa3-Tim3/Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/bin/Release/net8.0/Cvjecara_Latica.Tests.dll (.NETCoreApp,Version=v8.0)
-A total of 1 test files matched the specified pattern.
-  Skipped SubmitOrder_PromoKodKojiJosNijePoceo_NePrimjenjujePopust
-Results File: /tmp/vvs-haris-implementacija/baseline/solution.trx
-
-Passed!  - Failed:     0, Passed:   566, Skipped:     1, Total:   567, Duration: 1 s - Cvjecara_Latica.Tests.dll (net8.0)

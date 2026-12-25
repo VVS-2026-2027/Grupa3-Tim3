@@ -4,10 +4,10 @@ from pathlib import Path
 import re
 
 directory = Path(__file__).parent
-graph = (directory / "cfg.dot").read_text(encoding="utf-8")
+graph = (directory / "KontrolniGraf.dot").read_text(encoding="utf-8")
 edges = [(int(a), int(b)) for a, b in re.findall(r"n(\d+) -> n(\d+)", graph)]
 nodes = {node for edge in edges for node in edge}
-paths = (directory / "putanje.md").read_text(encoding="utf-8")
+paths = (directory.parent / "PutanjeITestovi.md").read_text(encoding="utf-8")
 path_rows = re.findall(r"^\| P\d+ \| [^|]+ \| ([\d →]+) \|$", paths, re.MULTILINE)
 
 pivots = {}

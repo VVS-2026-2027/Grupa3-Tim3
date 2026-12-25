@@ -20,3 +20,17 @@ Lokalna MVC provjera s InMemory podacima
 200 /Home/SearchResults; provjeren Razor sadržaj
 200 /Home/SearchResults?colors=red&price=7; provjeren Razor sadržaj
 200 /Home/SearchResults?query=Missing; provjeren Razor sadržaj
+
+Prošireni baseline (1f11dab)
+Passed!  - Failed:     0, Passed:   566, Skipped:     1, Total:   567, Duration: 1 s - Cvjecara_Latica.Tests.dll (net8.0)
+
+Tuning (63 testa pretrage po fazi)
+t1-testovi (c39d182)
+Passed!  - Failed:     0, Passed:    63, Skipped:     0, Total:    63, Duration: 726 ms - Cvjecara_Latica.Tests.dll (net8.0)
+t2-testovi (7801aeb)
+Passed!  - Failed:     0, Passed:    63, Skipped:     0, Total:    63, Duration: 1 s - Cvjecara_Latica.Tests.dll (net8.0)
+t3-testovi (0228d23)
+Passed!  - Failed:     0, Passed:    63, Skipped:     0, Total:    63, Duration: 1 s - Cvjecara_Latica.Tests.dll (net8.0)
+
+Refaktoring prije integracije (ef9324f)
+Passed!  - Failed:     0, Passed:   593, Skipped:     1, Total:   594, Duration: 1 s - Cvjecara_Latica.Tests.dll (net8.0)
