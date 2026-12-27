@@ -62,7 +62,31 @@ Testovi su u `Implementacija/Cvjecara_Latica/Cvjecara_Latica.Tests/AdelTest/Subm
 | Data-flow coverage | Prate se `userId`, `BankAccount`, `selectedPaymentType`, `total` i `ProductQuantity` od definicije do upotrebe |
 | Path coverage | Potpun skup putanja nije konacan zbog petlje; testirane su reprezentativne putanje P1-P10 navedene u testovima |
 
-Testovi ukljucuju praznu korpu; karticu bez broja (null, prazan string i razmaci); nevalidan model; dostavu s nevalidnim modelom; karticnu i gotovinsku narudzbu; korisnika koji ne postoji; nepoznat tip placanja; 1/2/5 stavki; null kolicinu; i stavku drugog korisnika. Testovi varijanti porede ishode baselinea i tuning/refaktoring implementacija.
+### 2.1.1. Pregled konkretnih testnih slucajeva
+
+Tabela povezuje reprezentativne putanje kontrolnog grafa s imenima testova i ocekivanim ishodima. Testovi su u `SubmitOrderFinalWhiteBoxTests.cs`; regresijski testovi koji porede implementacije su u `SubmitOrderFinalVariantsTests.cs`.
+
+| ID | Testna metoda | Ulaz / uslov | Ocekivani izlaz i provjera | Putanja / grana |
+| --- | --- | --- | --- | --- |
+| TC-01 | `SubmitOrderFinal_EmptyCart_RedirectsToIndexAndSavesNothing` | Prazna korpa | Redirect na `Index`; nema Payment/Order zapisa ni e-maila | P1: D1=true |
+| TC-02 | `SubmitOrderFinal_CardWithoutCardNumber_ReturnsConfirmOrderViewWithError` | Card; broj kartice je null, prazan ili samo razmaci | `ConfirmOrder`; greška za `BankAccount`; nema Payment zapisa ni e-maila | P2: D2a=true, D2b=true, D3=true |
+| TC-03 | `SubmitOrderFinal_CardWithNumberButInvalidModelState_ReturnsConfirmOrderView` | Card s brojem; ModelState već nevalidan | `ConfirmOrder`; total se vraća u ViewData; nema Payment zapisa | P3: D2a=true, D2b=false, D3=true |
+| TC-04 | `SubmitOrderFinal_DeliveryWithInvalidModelState_ReturnsConfirmOrderViewWithFormData` | Delivery; ModelState nevalidan | `ConfirmOrder`; forma i datum su vraćeni; nema e-maila | P4: D2a=false, D3=true |
+| TC-05 | `SubmitOrderFinal_DeliveryWithExistingUser_CreatesCashPaymentOrderAndSendsEmail` | Delivery; korisnik postoji; jedna stavka količine 2 | Cash Payment i Order s iznosom 73.5; korpa očišćena; ProductOrder ima količinu 2; šalje se e-mail za pouzeće | P5: D4=true, D5=true, petlja jednom |
+| TC-06 | `SubmitOrderFinal_DeliveryWithoutUser_CreatesOrderButSendsNoEmail` | Delivery; korisnik nije u bazi | Narudžba se kreira; e-mail se ne šalje | P6: D4=true, D5=false |
+| TC-07 | `SubmitOrderFinal_UnknownPaymentType_IsTreatedAsCreditCard` | `Online`, `card` ili null; korisnik postoji | Postojeći kod tretira vrijednost kao CreditCard; e-mail s oznakom „Credit Card” | P7: D4=false, D5=true |
+| TC-08 | `SubmitOrderFinal_UnknownPaymentTypeWithoutUser_CreatesCreditCardPaymentWithoutEmail` | `Online`; korisnik nije u bazi | CreditCard Payment se kreira; e-mail se ne šalje | P8: D4=false, D5=false |
+| TC-09 | `SubmitOrderFinal_CardWithNumberAndExistingUser_CreatesCreditCardPaymentAndSendsEmail` | Card s brojem; korisnik postoji; dvije stavke | CreditCard Payment s brojem kartice; dvije ProductOrder stavke; e-mail se šalje | P9: D2a=true, D2b=false, D5=true, petlja dva puta |
+| TC-10 | `SubmitOrderFinal_CardWithNumberWithoutUser_CreatesPaymentWithoutEmail` | Card s brojem; korisnik nije u bazi | Payment se kreira s brojem kartice; e-mail se ne šalje | P10: D5=false |
+| TC-11 | `SubmitOrderFinal_CartWithNItems_CreatesOneProductOrderPerItem` | 1, 2 ili 5 stavki | Broj ProductOrder zapisa jednak je broju stavki | Petlja: 1, 2 i više iteracija |
+| TC-12 | `SubmitOrderFinal_NullQuantity_StoresQuantityOne` | Jedna stavka s `ProductQuantity=null` | ProductOrder količina postaje 1 zbog `?? 1` | Tok podataka kroz tijelo petlje |
+| TC-13 | `SubmitOrderFinal_OtherUsersCartItems_AreNotRemoved` | Korpa sadrži i stavku drugog korisnika | Stavka drugog korisnika ostaje; narudžba bilježi samo korisnikovu stavku | Tok podataka `userId` kroz filter korpe |
+
+TC-02 ima tri `DataRow` ulaza; TC-07 ima tri ulaza; TC-11 ima tri broja stavki. To su varijacije istih testnih metoda, ne dodatne zasebne metode.
+
+Regresijski skup `SubmitOrderFinalVariantsTests` pokreće iste četiri reprezentativne putanje nad baselineom, `SubmitOrderFinal1`, `SubmitOrderFinal2`, `SubmitOrderFinal3` i `SubmitOrderFinalRefactored`: kartica s dvije stavke, pouzeće bez korisnika, kartica bez broja i prazna korpa. Za svaku varijantu provjerava se isti rezultat i relevantni zapisi/e-mail.
+
+Putanje P1-P10 predstavljaju odabrane nezavisne tokove kroz glavne odluke; nisu tvrdnja da je iscrpljena svaka kombinacija ulaza. Potpuna path coverage nije praktično konačna zbog petlje. Loop coverage zato posebno provjerava 1, 2 i 5 iteracija; nula iteracija u petlji nije dostižna jer se prazna korpa ranije vraća.
 
 Adelovi white-box i regresijski testovi su pokrenuti uz filter za `SubmitOrderFinalWhiteBoxTests` i `SubmitOrderFinalVariantsTests`: **39 prolaznih, 0 neuspjesnih**, oko 2,7 sekundi. Snimak: ![Rezultat pokretanja Adelovih testova](dodatak_izvjestaju/Adel/Testovi.png).
 
